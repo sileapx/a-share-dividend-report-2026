@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A 股高股息与永续吃息实证：16 年全量回测、四类伪高息陷阱与 20 年底仓筛选</title>
+  <title>普通人 A 股“收租吃分红”大白话指南：16 年历史真账本与 5 只长拿名单</title>
   <style>
     :root {
       --bg: #f4f6fa;
@@ -23,24 +23,25 @@
       --amber-soft: #fffbeb;
       --green: #059669;
       --green-soft: #ecfdf5;
-      --radius: 14px;
+      --radius: 16px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.72;
+      font-size: 15px;
       -webkit-font-smoothing: antialiased;
     }
 
     .hero {
       background: linear-gradient(135deg, #0b1e33 0%, #153454 55%, #1d4ed8 100%);
       color: #fff;
-      padding: 44px 20px 54px;
+      padding: 46px 20px 54px;
       position: relative;
       overflow: hidden;
     }
@@ -49,14 +50,14 @@
       position: absolute;
       right: -80px;
       top: -80px;
-      width: 360px;
-      height: 360px;
+      width: 350px;
+      height: 350px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.13), transparent 70%);
+      background: radial-gradient(circle, rgba(255,255,255,0.14), transparent 70%);
       pointer-events: none;
     }
     .container {
-      max-width: 1140px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 18px;
     }
@@ -64,46 +65,47 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
       padding: 5px 14px;
       border-radius: 999px;
-      font-size: 12px;
-      letter-spacing: 0.5px;
+      font-size: 13px;
       margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: clamp(24px, 3.8vw, 36px);
+      font-size: clamp(24px, 4vw, 36px);
       font-weight: 800;
-      line-height: 1.26;
+      line-height: 1.28;
       margin-bottom: 12px;
-      letter-spacing: -0.3px;
     }
     .hero-sub {
-      font-size: clamp(14px, 1.7vw, 15.5px);
-      color: rgba(255,255,255,0.86);
-      max-width: 880px;
+      font-size: clamp(14.5px, 1.8vw, 16.5px);
+      color: rgba(255,255,255,0.88);
+      max-width: 850px;
       margin-bottom: 22px;
     }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12.5px;
-      color: rgba(255,255,255,0.78);
+    .hero-qa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
     }
-    .hero-meta span {
-      background: rgba(15, 23, 42, 0.28);
-      padding: 4px 11px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.12);
+    @media (max-width: 860px) { .hero-qa-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .hero-qa-grid { grid-template-columns: 1fr; } }
+    .hero-qa-item {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 13px 14px;
     }
+    .hero-qa-q { font-size: 12.5px; color: #93c5fd; font-weight: 700; margin-bottom: 4px; }
+    .hero-qa-a { font-size: 14px; color: #fff; font-weight: 700; line-height: 1.45; }
 
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255,255,255,0.93);
+      background: rgba(255,255,255,0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -111,7 +113,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 10px 0;
+      padding: 11px 0;
       scrollbar-width: none;
     }
     .nav-inner::-webkit-scrollbar { display: none; }
@@ -119,44 +121,35 @@
       white-space: nowrap;
       text-decoration: none;
       color: var(--ink-2);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
       transition: all 0.2s;
     }
     .nav-link:hover { background: var(--blue-soft); color: var(--blue); }
 
-    section { padding: 34px 0 10px; }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    section { padding: 36px 0 8px; }
     .section-tag {
       display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+      font-size: 12px;
+      font-weight: 800;
       color: var(--blue);
       background: var(--blue-soft);
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 6px;
       margin-bottom: 6px;
     }
     .section-title {
-      font-size: clamp(20px, 2.5vw, 25px);
+      font-size: clamp(21px, 2.6vw, 26px);
       font-weight: 800;
       color: var(--navy);
+      margin-bottom: 6px;
     }
     .section-desc {
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: var(--ink-3);
-      margin-top: 4px;
+      margin-bottom: 18px;
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -174,12 +167,12 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 22px 24px;
       box-shadow: var(--shadow);
     }
     .card-title {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       color: var(--navy);
       margin-bottom: 8px;
       display: flex;
@@ -188,7 +181,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .card-sub { font-size: 12.8px; color: var(--ink-3); margin-bottom: 14px; }
+    .card-sub { font-size: 13.5px; color: var(--ink-3); margin-bottom: 14px; }
 
     .verdict-card {
       border-radius: var(--radius);
@@ -201,198 +194,155 @@
       border-color: #fecaca;
       border-left: 5px solid var(--red);
     }
-    .verdict-amber {
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
-      border-color: #fde68a;
-      border-left: 5px solid var(--amber);
-    }
     .verdict-green {
       background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
       border-color: #a7f3d0;
       border-left: 5px solid var(--green);
     }
-    .verdict-badge {
+    .verdict-amber {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border-color: #fde68a;
+      border-left: 5px solid var(--amber);
+    }
+    .badge {
       display: inline-block;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: 6px;
       margin-bottom: 10px;
     }
     .badge-red { background: #fee2e2; color: var(--red); }
-    .badge-amber { background: #fef3c7; color: #b45309; }
     .badge-green { background: #d1fae5; color: var(--green); }
+    .badge-amber { background: #fef3c7; color: #b45309; }
     .badge-blue { background: #dbeafe; color: var(--blue); }
 
-    .verdict-card h3 { font-size: 18.5px; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
-    .verdict-card p { font-size: 13.8px; color: var(--ink-2); }
-    .verdict-list { margin-top: 10px; padding-left: 18px; font-size: 13.3px; color: var(--ink-2); }
-    .verdict-list li { margin-bottom: 5px; }
+    .verdict-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+    .verdict-card p { font-size: 14.5px; color: var(--ink-2); }
+    .verdict-list { margin-top: 10px; padding-left: 19px; font-size: 14px; color: var(--ink-2); }
+    .verdict-list li { margin-bottom: 6px; }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
       box-shadow: var(--shadow);
     }
-    .kpi-label { font-size: 12.5px; color: var(--ink-3); font-weight: 600; margin-bottom: 6px; }
-    .kpi-val { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .kpi-label { font-size: 13px; color: var(--ink-3); font-weight: 700; margin-bottom: 6px; }
+    .kpi-val { font-size: 26px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
     .kpi-val.red { color: var(--red); }
     .kpi-val.blue { color: var(--blue); }
     .kpi-val.amber { color: var(--amber); }
     .kpi-val.green { color: var(--green); }
-    .kpi-note { font-size: 12px; color: var(--ink-3); margin-top: 6px; line-height: 1.45; }
+    .kpi-note { font-size: 12.8px; color: var(--ink-3); margin-top: 6px; line-height: 1.5; }
 
     .chart-box { width: 100%; overflow-x: auto; }
     .chart-legend {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--ink-2);
       margin-bottom: 10px;
     }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
     .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-    .bar-row { margin-bottom: 13px; }
-    .bar-head {
-      display: flex;
-      justify-content: space-between;
+    /* Stock Recommendation Cards for Beginners */
+    .stock-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 230px 1fr 220px;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .stock-card { grid-template-columns: 1fr; }
+    }
+    .stock-card.buy-now { border-left: 6px solid var(--green); }
+    .stock-card.wait-dip { border-left: 6px solid var(--amber); }
+    .stock-name { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .stock-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 5px;
       color: var(--ink-2);
+      margin-left: 6px;
     }
-    .bar-track {
-      height: 10px;
-      background: #e2e8f0;
+    .stock-weight {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 3px 10px;
       border-radius: 999px;
-      overflow: hidden;
     }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.6s ease;
+    .stock-story { font-size: 14.2px; color: var(--ink-2); }
+    .stock-story strong { color: var(--ink); }
+    .stock-action-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+    }
+    .stock-yield-big {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
     }
 
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
-      min-width: 680px;
+      font-size: 13.8px;
+      min-width: 640px;
     }
     th {
       background: var(--surface-soft);
       color: var(--navy);
-      font-weight: 700;
+      font-weight: 800;
       text-align: left;
-      padding: 10px 11px;
+      padding: 11px 12px;
       border-bottom: 2px solid var(--line);
       white-space: nowrap;
     }
     td {
-      padding: 10px 11px;
+      padding: 11px 12px;
       border-bottom: 1px solid var(--line);
       color: var(--ink-2);
-      vertical-align: middle;
     }
-    tr:hover td { background: #f8fafc; }
-    tr.row-best td { background: #ecfdf5; }
-    tr.row-warn td { background: #fff5f5; }
-    .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-    .neg { color: var(--red); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pos { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .amb { color: var(--amber); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .code-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      background: #f1f5f9;
-      color: var(--navy);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
+    tr.row-good td { background: #ecfdf5; }
+    tr.row-bad td { background: #fff5f5; }
+    .pos { color: var(--green); font-weight: 800; }
+    .neg { color: var(--red); font-weight: 800; }
+    .amb { color: var(--amber); font-weight: 800; }
 
     .callout {
       background: var(--blue-soft);
       border-left: 4px solid var(--blue);
-      padding: 13px 16px;
-      border-radius: 8px;
-      font-size: 13.2px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
       color: var(--navy);
       margin-top: 14px;
     }
-    .callout.warn {
-      background: var(--red-soft);
-      border-left-color: var(--red);
-      color: #7f1d1d;
-    }
-    .callout.tip {
-      background: var(--green-soft);
-      border-left-color: var(--green);
-      color: #064e3b;
-    }
-    .callout.amber {
-      background: var(--amber-soft);
-      border-left-color: var(--amber);
-      color: #78350f;
-    }
+    .callout.warn { background: var(--red-soft); border-left-color: var(--red); color: #7f1d1d; }
+    .callout.tip { background: var(--green-soft); border-left-color: var(--green); color: #064e3b; }
 
-    .chain {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 10px;
-    }
-    @media (max-width: 820px) { .chain { grid-template-columns: 1fr; } }
-    .chain-node {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px;
-      position: relative;
-    }
-    .chain-node.highlight {
-      background: #fef2f2;
-      border-color: #fca5a5;
-    }
-    .chain-node.safe {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-    }
-    .chain-step { font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; }
-    .chain-name { font-size: 15px; font-weight: 800; color: var(--navy); margin: 4px 0; }
-    .chain-detail { font-size: 12.5px; color: var(--ink-2); }
-
-    .timeline {
-      position: relative;
-      padding-left: 22px;
-      border-left: 2px solid #cbd5e1;
-      margin-top: 10px;
-    }
-    .tl-item { position: relative; margin-bottom: 18px; }
-    .tl-item:last-child { margin-bottom: 0; }
-    .tl-dot {
-      position: absolute;
-      left: -29px;
-      top: 4px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--blue);
-      border: 2px solid #fff;
-      box-shadow: 0 0 0 2px var(--blue);
-    }
-    .tl-dot.red { background: var(--red); box-shadow: 0 0 0 2px var(--red); }
-    .tl-dot.amber { background: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
-    .tl-dot.green { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
-    .tl-date { font-size: 12px; font-weight: 700; color: var(--blue); }
-    .tl-title { font-size: 14.5px; font-weight: 700; color: var(--ink); margin: 2px 0; }
-    .tl-body { font-size: 13px; color: var(--ink-2); }
-
+    /* Calculator */
     .calc-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -400,42 +350,32 @@
       align-items: start;
     }
     @media (max-width: 780px) { .calc-grid { grid-template-columns: 1fr; } }
-    .preset-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .preset-btn {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: var(--navy);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s;
     }
-    .preset-btn:hover, .preset-btn.active {
+    .preset-btn.active, .preset-btn:hover {
       background: var(--blue);
       color: #fff;
       border-color: var(--blue);
     }
-    .slider-group { margin-bottom: 14px; }
+    .slider-group { margin-bottom: 15px; }
     .slider-head {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       margin-bottom: 4px;
     }
-    .slider-head span:last-child { color: var(--blue); font-weight: 700; font-variant-numeric: tabular-nums; }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--blue);
-      cursor: pointer;
-    }
+    .slider-head span:last-child { color: var(--blue); }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
     .mode-switch {
       display: inline-flex;
       border: 1px solid var(--line);
@@ -447,881 +387,467 @@
       border: none;
       background: #f8fafc;
       color: var(--ink-2);
-      padding: 6px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--navy);
-      color: #fff;
-    }
+    .mode-btn.active { background: var(--navy); color: #fff; }
     .calc-result {
       background: linear-gradient(135deg, #0f2942, #1e3a5f);
       color: #fff;
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 22px;
     }
     .calc-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid rgba(255,255,255,0.12);
-      font-size: 13.2px;
+      font-size: 14px;
     }
     .calc-row:last-child { border-bottom: none; }
-    .calc-row strong { font-size: 17.5px; color: #93c5fd; font-variant-numeric: tabular-nums; }
-    .calc-row strong.warn { color: #fca5a5; }
+    .calc-row strong { font-size: 18px; color: #93c5fd; }
     .calc-row strong.ok { color: #6ee7b7; }
+    .calc-row strong.warn { color: #fca5a5; }
 
-    .gantt {
+    .rule-box {
       display: flex;
-      border-radius: 10px;
-      overflow: hidden;
-      height: 34px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      margin: 10px 0 14px;
-    }
-    .gantt > div {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: width 0.3s ease;
-    }
-
-    .checklist { list-style: none; }
-    .checklist li {
-      display: flex;
-      gap: 10px;
+      gap: 14px;
       align-items: flex-start;
-      padding: 10px 0;
+      padding: 15px 0;
       border-bottom: 1px dashed var(--line);
-      font-size: 13.5px;
-      color: var(--ink-2);
     }
-    .checklist li:last-child { border-bottom: none; }
-    .chk-num {
+    .rule-box:last-child { border-bottom: none; }
+    .rule-num {
       flex-shrink: 0;
-      width: 22px;
-      height: 22px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--navy);
       color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
       align-items: center;
       justify-content: center;
       margin-top: 2px;
     }
-
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn {
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink-2);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
 
     footer {
       margin-top: 40px;
       padding: 26px 0 44px;
       border-top: 1px solid var(--line);
       color: var(--ink-3);
-      font-size: 12.5px;
+      font-size: 13px;
     }
-    .source-list { margin-top: 8px; line-height: 1.8; }
   </style>
 </head>
 <body>
 
-  <!-- 1. HERO -->
+  <!-- 顶部一屏先直接回答你的 4 个问题 -->
   <header class="hero">
     <div class="container">
-      <div class="hero-badge">A 股量化实证与底仓决策研报 · 2026年12月18日收盘口径</div>
-      <h1>A 股高股息与永续吃息实证：16 年全量回测与 20 年底仓筛选</h1>
+      <div class="hero-badge">零术语大白话版 · 用 2011–2026 年 5,675 家 A 股真实账本说话</div>
+      <h1>在 A 股买高分红股票“躺平吃利息”，到底行不行？</h1>
       <p class="hero-sub">
-        全量穿透 2011–2026 年 5,675 家 A 股上市公司分红复权序列、三表自由现金流与 11 年日线行情：用无未来函数的样本外盲测拆穿“四类伪高息陷阱”，锁定真正能跨 10–20 年周期、低波动稳吃分红的不可颠覆底仓池。
+        把所有复杂的金融词全扔掉。买分红股就像<strong>买商铺收房租</strong>——选对国家命脉商铺能安稳收租 20 年，贪便宜买错快倒闭的高租铺子会赔掉本金。下面直接回答你最关心的 4 个问题：
       </p>
-      <div class="hero-meta">
-        <span>样本池：5,675 家全量 A 股（2,034 家老牌样本外 15 年盲测）</span>
-        <span>无风险锚：10Y 国债 1.51% / 30Y 国债 1.97%（2026-12-18）</span>
-        <span>分红口径：合并年报+中报+三季报派息 &amp; 送转复权调整</span>
-        <span>联合铁律：股息率 ≈ (ROE × 分红率) ÷ PB</span>
+
+      <div class="hero-qa-grid">
+        <div class="hero-qa-item">
+          <div class="hero-qa-q">问题 1：持股吃分红对不对？</div>
+          <div class="hero-qa-a">对！比自己炒股稳得多，但绝不能“谁今年分红高就买谁”。</div>
+        </div>
+        <div class="hero-qa-item">
+          <div class="hero-qa-q">问题 2：历史真实情况怎样？</div>
+          <div class="hero-qa-a">盲买高分红的一半被砍分红；买对命脉股的 10 年本金翻 3.6～4 倍。</div>
+        </div>
+        <div class="hero-qa-item">
+          <div class="hero-qa-q">问题 3：我现在该不该买？</div>
+          <div class="hero-qa-a">该买（利息是国债的 2～3 倍），但四大行涨多了要分批，移动/招行现在能买。</div>
+        </div>
+        <div class="hero-qa-item">
+          <div class="hero-qa-q">问题 4：长期拿该买哪几只？</div>
+          <div class="hero-qa-a">全 A 股真正能拿 20 年的不到 20 家，精选 5 只直接抄作业即可。</div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- STICKY NAV -->
   <nav class="sticky-nav">
     <div class="container nav-inner">
-      <a class="nav-link" href="#summary">01 核心裁决</a>
-      <a class="nav-link" href="#oos-trap">02 样本外盲测与四类陷阱</a>
-      <a class="nav-link" href="#trajectories">03 11年净值与分红轨迹</a>
-      <a class="nav-link" href="#core-pools">04 两梯队核心标的池</a>
-      <a class="nav-link" href="#calculator">05 20年吃息交互推演器</a>
-      <a class="nav-link" href="#matrix">06 决策矩阵与风控清单</a>
+      <a class="nav-link" href="#q1">① 吃分红到底对不对？</a>
+      <a class="nav-link" href="#q2">② 过去 10 年真实账本</a>
+      <a class="nav-link" href="#q3">③ 现在该不该买？</a>
+      <a class="nav-link" href="#q4">④ 长期买哪 5 只？（抄作业表）</a>
+      <a class="nav-link" href="#calc">⑤ 算算每年能领多少现金</a>
+      <a class="nav-link" href="#rules">⑥ 记住 3 条保命铁律</a>
     </div>
   </nav>
 
   <main class="container">
 
-    <!-- 2. EXECUTIVE SUMMARY -->
-    <section id="summary">
-      <div class="section-head">
-        <div>
-          <span class="section-tag">Executive Summary</span>
-          <h2 class="section-title">核心裁决：躺平吃息成立吗？怎么选才不踩雷？</h2>
-        </div>
-      </div>
+    <!-- 问题 1：到底对不对 -->
+    <section id="q1">
+      <span class="section-tag">问题 01</span>
+      <h2 class="section-title">买高股息股票放在那吃分红，这条路到底对不对？</h2>
+      <p class="section-desc">一句话结论：方向完全对，但 90% 的新手死在“只看今年谁分红高”。</p>
 
-      <div class="grid-2" style="margin-bottom: 16px;">
-        <div class="verdict-card verdict-red">
-          <span class="verdict-badge badge-red">红牌警示 · 天真高股息陷阱</span>
-          <h3>盲买当期高股息 Top 50 = 52% 概率遭遇分红腰斩</h3>
-          <p>站在 2015 年底仅按当期股息率高低买入前 50 名，在随后的 2016–2025 十年里出现大规模“赚了利息、赔掉本金与未来现金流”：</p>
-          <ul class="verdict-list">
-            <li><strong>36.0% 中途断供停分</strong>，<strong>52.0% 出现 ≥3 年分红腰斩</strong>，10 年后每股分红中位数反降 <strong>-13.2%</strong>。</li>
-            <li><strong>2026 年底静态股息榜首同样是雷</strong>：当前静态股息率 11.5%–12.9% 的思维列控、达仁堂、索菲亚，分红率高达 82%–101%，且达仁堂、索菲亚 26Q3 净利暴跌 <strong>-57% ~ -75%</strong>，属典型一次性透支派息。</li>
-          </ul>
-        </div>
-
+      <div class="grid-2">
         <div class="verdict-card verdict-green">
-          <span class="verdict-badge badge-green">绿牌裁决 · 真·20年永续底仓</span>
-          <h3>策略成立，但全 A 股真正能拿 10–20 年的不足 25 家</h3>
-          <p>叠加“连续 10 年派息 + 分红率 30%–75% 安全垫 + 10 年分红回撤 &lt;20% + 商业模式不可颠覆”后，持续派息胜率跃升至 <strong>82.1%+</strong>：</p>
+          <span class="badge badge-green">为什么说这条路是对的？</span>
+          <h3>买对了，就像当“国家基础设施包租公”</h3>
+          <p>想象你在最繁华的地段买了一间商铺：</p>
           <ul class="verdict-list">
-            <li><strong>第一梯队永续底仓（9 只）</strong>：长江电力、国有五大行+邮储、中国移动、宁沪高速，2016 年初买入仅吃分红已收回 <strong>54%–65%</strong> 本金，年化波动仅 <strong>16.6%–19.6%</strong>。</li>
-            <li><strong>当下买点纪律</strong>：四大行与长电经 2024–2026 红利牛市重估后 A 股股息率收敛至 <strong>3.3%–3.8%</strong>（较 1.51% 国债仍有 ~200bp 利差），宜设股息率阈值分批吸纳或优选同股同权 H 股/招行等增强仓。</li>
+            <li>只要大家每天还要<strong>用电（长江大坝）、打电话上网（中国移动）、在银行存钱贷款（国家大银行）</strong>，这些公司每年就能源源不断收到现金，把其中一部分当“房租”打进你的股票账户。</li>
+            <li>股价平时涨跌你根本不用盯盘，甚至股价跌了你用分到的现金还能多买几股，下一年分红更多。</li>
+          </ul>
+        </div>
+
+        <div class="verdict-card verdict-red">
+          <span class="badge badge-red">为什么很多人买高分红却亏惨了？</span>
+          <h3>只看“今年分红率最高”，等于接盘快关门的店</h3>
+          <p>软件上排出来的“股息率 10% 以上第一名”，往往藏着三个大坑：</p>
+          <ul class="verdict-list">
+            <li><strong>坑 1（卖家具分钱）</strong>：生意不行了，老板把厂房卖了最后大笔分一次钱，明年就没钱分了（比如今年排榜首、分红率 11%–12% 的<strong>索菲亚、达仁堂</strong>，今年前三季度利润其实暴跌了六七成！）。</li>
+            <li><strong>坑 2（看天吃饭）</strong>：煤炭、航运、水泥好年景一年赚翻大方分红，坏年景利润掉八成，分红和股价一起腰斩。</li>
+            <li><strong>坑 3（行业被淘汰）</strong>：以前很赚钱，后来技术变了没人买了（比如<strong>上汽集团</strong>燃油车被新能源车打败，分红跌没了八成）。</li>
           </ul>
         </div>
       </div>
-
-      <div class="grid-4">
-        <div class="kpi-card">
-          <div class="kpi-label">全市场 10 年连续分红占比</div>
-          <div class="kpi-val red">29.1%</div>
-          <div class="kpi-note">2,034 家 2010 年前上市老股中，仅 592 家在 2016–2025 十年未断供，均息仅 1.01%</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">核心底仓 10 年纯吃息回本率</div>
-          <div class="kpi-val green">53.6% ~ 82.3%</div>
-          <div class="kpi-note">2016 年初买入中行(53.6%)、长电(60.1%)、工行(62.4%)、农行(65.4%)、招行(82.3%)纯现金回本</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">相对 10 年期国债无风险利差</div>
-          <div class="kpi-val blue">+178 ~ +320 bp</div>
-          <div class="kpi-note">今日 10Y 国债仅 1.51%，第一/二梯队常态股息率 3.29%–4.71%，票息约为国债 2.2–3.1 倍</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">长江电力 11 年股价最大回撤</div>
-          <div class="kpi-val amber">-17.5%</div>
-          <div class="kpi-note">全 A 股唯一实现类债券回撤(-17.5%)、16.8% 低波动且 11 年含息年化复利达 11.9% 的标的</div>
-        </div>
-      </div>
     </section>
 
-    <!-- 3. PART 01: OOS BACKTEST & 4 TRAPS -->
-    <section id="oos-trap">
-      <div class="section-head">
-        <div>
-          <span class="section-tag">Part 01 · Out-of-Sample Proof</span>
-          <h2 class="section-title">样本外盲测穿透：伪高息股是如何一步步毁掉长期现金流的？</h2>
-          <p class="section-desc">遵循“股息率 ≈ (ROE × 分红率) ÷ PB”联合恒等式，拆解高股息幻觉破灭的四步传导链</p>
+    <!-- 问题 2：历史情况到底怎么样 -->
+    <section id="q2">
+      <span class="section-tag">问题 02</span>
+      <h2 class="section-title">历史真实情况怎么样？我们回到 10 年前算笔真账</h2>
+      <p class="section-desc">不讲虚词，直接看 2016 年初拿 100 万真金白银买进 A 股，放到今天（2026 年 12 月）的真实结果：</p>
+
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="kpi-card">
+          <div class="kpi-label">A 股能连分 10 年的公司</div>
+          <div class="kpi-val amber">只有 29%</div>
+          <div class="kpi-note">10 家老上市公司里，有 7 家在过去 10 年里断过分红，所以绝不能随便买。</div>
         </div>
-      </div>
-
-      <div class="card" style="margin-bottom: 18px;">
-        <div class="card-title">
-          <span>高股息陷阱的四步毁灭传导链（为什么只看静态股息率必踩坑）</span>
-          <span class="verdict-badge badge-red" style="margin-bottom:0;">核心避坑机理</span>
+        <div class="kpi-card">
+          <div class="kpi-label">无脑买“当年分红前 50 名”</div>
+          <div class="kpi-val red">52% 分红腰斩</div>
+          <div class="kpi-note">2015 年底谁分红高买谁，后 10 年一半以上公司分红被砍掉一半，36% 直接停分。</div>
         </div>
-        <div class="chain">
-          <div class="chain-node">
-            <div class="chain-step">Step 01 · 表象诱饵</div>
-            <div class="chain-name">静态股息率飙上 7%–13%</div>
-            <div class="chain-detail">源于煤炭/航运周期顶点暴利、卖资产一次性特别分红，或基本面恶化股价先跌但上年分红未更新。</div>
-          </div>
-          <div class="chain-node highlight">
-            <div class="chain-step">Step 02 · 现金流背离（核心病灶）</div>
-            <div class="chain-name">分红率 &gt;85% 或转债摊薄</div>
-            <div class="chain-detail">自由现金流无法覆盖派息（靠消耗账面存量现金或借债分红），或一边分红一边定增/转债稀释每股权益。</div>
-          </div>
-          <div class="chain-node highlight">
-            <div class="chain-step">Step 03 · 护城河坍塌</div>
-            <div class="chain-name">技术颠覆或成本反噬</div>
-            <div class="chain-detail">燃油车被电动化替代（上汽）、煤价暴涨吞噬火电利润（华能）、地产链萎缩（家居建材），ROE 断崖下跌。</div>
-          </div>
-          <div class="chain-node">
-            <div class="chain-step">Step 04 · 戴维斯双杀</div>
-            <div class="chain-name">砍分红 50%+ 且本金腰斩</div>
-            <div class="chain-detail">次年派息腰斩甚至归零，叠加估值杀跌股价回撤 -50% ~ -80%，一把亏光过去 8 年吃到的全部股息。</div>
-          </div>
+        <div class="kpi-card">
+          <div class="kpi-label">买对长电/工行（100万本金）</div>
+          <div class="kpi-val green">光利息拿回 60万+</div>
+          <div class="kpi-note">10 年啥也不干，光现金分红到账 60～65 万，加上股价上涨总资产变成 <strong>360 万左右</strong>。</div>
         </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom: 18px;">
-        <!-- SVG CHART 1: OOS Backtest Bar Comparison -->
-        <div class="card">
-          <div class="card-title">
-            <span>图 1：2015 年底建仓 → 2016-2025 十年样本外兑现对比</span>
-          </div>
-          <div class="card-sub">无未来函数盲测：对比“后 10 年 100% 不断供率”与“分红腰斩（≥3 年跌超 50%）比例”</div>
-          <div class="chart-legend">
-            <span class="legend-item"><i class="legend-dot" style="background:#059669;"></i>后 10 年 100% 不断供率（越高越稳）</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#dc2626;"></i>后 10 年分红腰斩 ≥3 年占比（越低越好）</span>
-          </div>
-          <div class="chart-box">
-            <svg viewBox="0 0 480 230" width="100%">
-              <!-- Grid lines -->
-              <line x1="46" y1="25" x2="460" y2="25" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="65" x2="460" y2="65" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="105" x2="460" y2="105" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="145" x2="460" y2="145" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="185" x2="460" y2="185" stroke="#64748b" stroke-width="1.4"/>
-              <!-- Y labels (0% to 100%, 1.6px per 1%) -->
-              <text x="40" y="29" text-anchor="end" font-size="11" fill="#64748b">100%</text>
-              <text x="40" y="69" text-anchor="end" font-size="11" fill="#64748b">75%</text>
-              <text x="40" y="109" text-anchor="end" font-size="11" fill="#64748b">50%</text>
-              <text x="40" y="149" text-anchor="end" font-size="11" fill="#64748b">25%</text>
-              <text x="40" y="189" text-anchor="end" font-size="11" fill="#64748b">0%</text>
-
-              <!-- Group 1: 全市场基准 (29.1%, 26.4%) -->
-              <rect x="68" y="138.4" width="28" height="46.6" rx="4" fill="#059669" opacity="0.75"/>
-              <text x="82" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">29.1%</text>
-              <rect x="100" y="142.8" width="28" height="42.2" rx="4" fill="#dc2626" opacity="0.75"/>
-              <text x="114" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">26.4%</text>
-              <text x="98" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">全市场老股</text>
-              <text x="98" y="218" text-anchor="middle" font-size="10.5" fill="#64748b">(N=2,034)</text>
-
-              <!-- Group 2: 伪高息陷阱组 (51.7%, 51.7%) -->
-              <rect x="168" y="102.3" width="28" height="82.7" rx="4" fill="#059669" opacity="0.75"/>
-              <text x="182" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">51.7%</text>
-              <rect x="200" y="102.3" width="28" height="82.7" rx="4" fill="#dc2626"/>
-              <text x="214" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">51.7%</text>
-              <text x="198" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">透支/断续高息</text>
-              <text x="198" y="218" text-anchor="middle" font-size="10.5" fill="#64748b">(分红率&gt;85%)</text>
-
-              <!-- Group 3: 天真高股息Top50 (64.0%, 52.0%) -->
-              <rect x="268" y="82.6" width="28" height="102.4" rx="4" fill="#059669" opacity="0.82"/>
-              <text x="282" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">64.0%</text>
-              <rect x="300" y="101.8" width="28" height="83.2" rx="4" fill="#dc2626"/>
-              <text x="314" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">52.0%</text>
-              <text x="298" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">盲买高息Top50</text>
-              <text x="298" y="218" text-anchor="middle" font-size="10.5" fill="#dc2626">(DPS中位-13%)</text>
-
-              <!-- Group 4: 稳健高股息组 (82.1%, 25.6%) -->
-              <rect x="368" y="53.6" width="28" height="131.4" rx="4" fill="#059669"/>
-              <text x="382" y="48" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">82.1%</text>
-              <rect x="400" y="144.0" width="28" height="41.0" rx="4" fill="#f59e0b"/>
-              <text x="414" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">25.6%</text>
-              <text x="398" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2942">稳健高股息组</text>
-              <text x="398" y="218" text-anchor="middle" font-size="10.5" fill="#059669">(DPS中位+27%)</text>
-            </svg>
-          </div>
-        </div>
-
-        <!-- SVG CHART 2: 2015-2025 DPS Trajectory Index (2015=100) -->
-        <div class="card">
-          <div class="card-title">
-            <span>图 2：2015–2025 每股分红（DPS）复权轨迹分化（2015=100）</span>
-          </div>
-          <div class="card-sub">真现金牛分红稳步抬升 vs 被技术颠覆/成本反噬/转债摊薄的蓝筹分红坍塌</div>
-          <div class="chart-legend">
-            <span class="legend-item"><i class="legend-dot" style="background:#059669;"></i>美的(538)/招行(292)</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#2563eb;"></i>工行(133)/宁沪(123)</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#d97706;"></i>大秦铁路(49)</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#dc2626;"></i>上汽集团(20)/华能(曾归零)</span>
-          </div>
-          <div class="chart-box">
-            <svg viewBox="0 0 480 230" width="100%">
-              <!-- Grid: 0->185, 100->135, 200->85, 300->35 -->
-              <line x1="46" y1="35" x2="458" y2="35" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="85" x2="458" y2="85" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="135" x2="458" y2="135" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.2"/>
-              <line x1="46" y1="185" x2="458" y2="185" stroke="#64748b" stroke-width="1.4"/>
-              <text x="41" y="39" text-anchor="end" font-size="10.5" fill="#64748b">300+</text>
-              <text x="41" y="89" text-anchor="end" font-size="10.5" fill="#64748b">200</text>
-              <text x="41" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f2942">100</text>
-              <text x="41" y="189" text-anchor="end" font-size="10.5" fill="#64748b">0</text>
-
-              <!-- Lines -->
-              <polyline fill="none" stroke="#059669" stroke-width="2.4" points="52,135.0 92,122.5 132,110.0 172,103.5 212,85.0 252,85.0 292,78.7 332,28.8 372,25.0 412,25.0 452,25.0"/>
-              <polyline fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,2" points="52,135.0 92,131.4 132,124.2 172,116.9 212,98.0 252,94.2 292,74.7 332,59.0 372,42.1 412,40.1 452,38.9"/>
-              <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="52,135.0 92,134.8 132,133.4 172,131.3 212,128.7 252,128.0 292,122.2 332,120.0 372,119.3 412,119.0 452,118.5"/>
-              <polyline fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-dasharray="3,2" points="52,135.0 92,132.5 132,130.0 172,127.5 212,127.5 252,127.5 292,127.5 332,127.5 372,126.2 412,123.8 452,123.8"/>
-              <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="52,135.0 92,157.2 132,132.8 172,131.7 212,131.7 252,131.7 292,131.7 332,131.7 372,142.6 412,155.1 452,160.3"/>
-              <polyline fill="none" stroke="#f87171" stroke-width="1.8" stroke-dasharray="4,3" points="52,135.0 92,154.2 132,174.3 172,174.3 212,170.7 252,165.8 292,185.0 332,185.0 372,163.7 412,156.3 452,142.4"/>
-              <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="52,135.0 92,124.3 132,117.7 172,138.7 212,152.7 252,162.2 292,159.9 332,172.6 372,171.4 412,181.8 452,175.2"/>
-
-              <!-- End labels -->
-              <text x="454" y="21" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">美的 538 (封顶显示)</text>
-              <text x="456" y="43" text-anchor="end" font-size="10.5" font-weight="700" fill="#10b981">招行 292</text>
-              <text x="456" y="116" text-anchor="end" font-size="10.5" font-weight="700" fill="#2563eb">工行 133 / 宁沪 123</text>
-              <text x="456" y="157" text-anchor="end" font-size="10.5" font-weight="700" fill="#d97706">大秦 49 (-51%)</text>
-              <text x="456" y="179" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">上汽 20 (-80%)</text>
-
-              <!-- X axis years -->
-              <text x="52" y="205" text-anchor="middle" font-size="10.5" fill="#64748b">2015</text>
-              <text x="132" y="205" text-anchor="middle" font-size="10.5" fill="#64748b">2017</text>
-              <text x="212" y="205" text-anchor="middle" font-size="10.5" fill="#64748b">2019</text>
-              <text x="292" y="205" text-anchor="middle" font-size="10.5" fill="#64748b">2021</text>
-              <text x="372" y="205" text-anchor="middle" font-size="10.5" fill="#64748b">2023</text>
-              <text x="452" y="205" text-anchor="middle" font-size="10.5" fill="#64748b">2025</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- Trap Comparison Table -->
-      <div class="card">
-        <div class="card-title">
-          <span>四类“伪高股息陷阱”历史实证与 2026 年底最新排雷清单</span>
-          <span class="verdict-badge badge-amber" style="margin-bottom:0;">选股一票否决项</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>陷阱类型</th>
-                <th>典型标的</th>
-                <th>表面诱人指标</th>
-                <th>致命财务/商业病灶</th>
-                <th>真实回测后果 / 最新恶化证据</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-warn">
-                <td><strong>① 技术路线被颠覆</strong></td>
-                <td><span class="code-pill">600104</span> 上汽集团</td>
-                <td>2011–15 均息 <strong>5.05%</strong>，分红率 50%</td>
-                <td>合资燃油车护城河被电动化彻底瓦解</td>
-                <td><span class="neg">每股分红暴跌 -80.4%</span>，11 年复权总净值跌至 0.70（倒亏 30%）</td>
-              </tr>
-              <tr class="row-warn">
-                <td><strong>② 2026 静态榜首透支派息</strong></td>
-                <td><span class="code-pill">600329</span> 达仁堂<br/><span class="code-pill">002572</span> 索菲亚<br/><span class="code-pill">603508</span> 思维列控</td>
-                <td>2025 静态股息率高达 <strong>11.5%–12.9%</strong></td>
-                <td>5 年分红率 <strong>82%–101%</strong>，FCF 覆盖仅 0.07–0.99 倍（一次性处置或清仓派息）</td>
-                <td>2026Q3 净利分别 <span class="neg">-57.4% / -75.1% / +1.4%</span>，索菲亚股价历史回撤 <span class="neg">-77.9%</span></td>
-              </tr>
-              <tr>
-                <td><strong>③ 运量见顶+转债摊薄</strong></td>
-                <td><span class="code-pill">601006</span> 大秦铁路<br/><span class="code-pill">600011</span> 华能国际</td>
-                <td>大秦 10 年均息 <strong>5.52%</strong>，当前 4.71%</td>
-                <td>疆煤/浩吉线分流 + 转债转股摊薄股本；火电受煤价周期反噬</td>
-                <td>大秦 25 年净利 <span class="neg">-34.7%</span>，10 年 DPS 跌 <span class="neg">-50.7%</span>，11 年年化总回报仅 <span class="amb">0.8%</span></td>
-              </tr>
-              <tr>
-                <td><strong>④ 强周期峰值高息</strong></td>
-                <td><span class="code-pill">601225</span> 陕西煤业<br/><span class="code-pill">600028</span> 中国石化<br/><span class="code-pill">600585</span> 海螺水泥</td>
-                <td>10 年均息 <strong>4.17%–6.09%</strong></td>
-                <td>盈利高度绑定大宗商品景气周期，低谷期现金流剧烈收缩</td>
-                <td>10 年 DPS 最大回撤分别达 <span class="neg">-56.5% / -60.0% / -70.2%</span>，海螺 26Q3 净利 <span class="neg">-56.9%</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout amber">
-          <strong>口径防坑提示（首次中报叠加导致的 TTM 股息率虚高）：</strong>2024–2026 年新国九条推动一年多次分红。例如 <strong>宁沪高速 (600377)</strong> 历年仅年报派息 0.49 元/股，2026 年首次新增中报分红 0.25 元（2026-12-07 除息），导致行情软件按“过去 12 个月除息累加（0.49+0.25=0.74 元）”算出表面 TTM 股息率 <strong>5.27%</strong>（虚高 50%），其真实常态年度股息率为 <strong>3.49%</strong>。本报告已全部校准为<strong>完整财年常态口径</strong>。
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PART 02: 11-YEAR NAV & SPREAD TRAJECTORIES -->
-    <section id="trajectories">
-      <div class="section-head">
-        <div>
-          <span class="section-tag">Part 02 · Wealth &amp; Yield Spread</span>
-          <h2 class="section-title">11 年真实持有净值曲线与无风险利率剪刀差（2016–2026）</h2>
-          <p class="section-desc">检验“低波动、稳复利”成色，以及 1.51% 国债时代红利资产的定价锚</p>
+        <div class="kpi-card">
+          <div class="kpi-label">同期只买大盘（沪深300）</div>
+          <div class="kpi-val blue">100万 → 124万</div>
+          <div class="kpi-note">坐了 11 年过山车才涨 24%，远不如老老实实拿着长江电力和国家大银行。</div>
         </div>
       </div>
 
       <div class="grid-2">
-        <!-- SVG CHART 3: 2016-2026 Total Return NAV -->
+        <!-- 图 1：100万变成多少万 -->
         <div class="card">
-          <div class="card-title">
-            <span>图 3：2016 年初投入 1.00 元含息复权净值走势（44 个季度）</span>
-          </div>
-          <div class="card-sub">后复权总回报（2016-01-04 = 1.00）：长电与工行以 ~17% 极低波动跑出 3.6 倍稳健斜率</div>
+          <div class="card-title"><span>真账本图 1：2016 年初投 100 万，到今天变成了多少万？</span></div>
+          <div class="card-sub">包含每年分红再投入的真实总资产变化（2016 年初 = 100 万）</div>
           <div class="chart-legend">
-            <span class="legend-item"><i class="legend-dot" style="background:#059669;"></i>美的(6.71x)/招行(4.12x)</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#2563eb;"></i>长电(3.66x)/工行(3.59x)</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#64748b;"></i>沪深300价格(1.24x)</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#dc2626;"></i>上汽(0.70x)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#059669;"></i>美的(671万)/招行(412万)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#1d4ed8;"></i>长江电力(366万)/工商银行(359万)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#64748b;"></i>沪深300(124万)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#dc2626;"></i>踩坑：上汽集团(剩70万)</span>
           </div>
           <div class="chart-box">
             <svg viewBox="0 0 480 230" width="100%">
-              <!-- Grid: 0.5->188, 2.0->150, 4.0->99, 6.0->48, 7.0->22 -->
-              <line x1="44" y1="22" x2="458" y2="22" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="44" y1="73" x2="458" y2="73" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="44" y1="124" x2="458" y2="124" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="44" y1="175" x2="458" y2="175" stroke="#94a3b8" stroke-dasharray="4,3"/>
-              <line x1="44" y1="188" x2="458" y2="188" stroke="#64748b" stroke-width="1.4"/>
-              <text x="39" y="26" text-anchor="end" font-size="10.5" fill="#64748b">7.0x</text>
-              <text x="39" y="77" text-anchor="end" font-size="10.5" fill="#64748b">5.0x</text>
-              <text x="39" y="128" text-anchor="end" font-size="10.5" fill="#64748b">3.0x</text>
-              <text x="39" y="178" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f2942">1.0x</text>
+              <line x1="48" y1="24" x2="454" y2="24" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+              <line x1="48" y1="74" x2="454" y2="74" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+              <line x1="48" y1="125" x2="454" y2="125" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+              <line x1="48" y1="175" x2="454" y2="175" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <line x1="48" y1="188" x2="454" y2="188" stroke="#64748b" stroke-width="1.4"/>
+              <text x="43" y="28" text-anchor="end" font-size="10.5" fill="#64748b">700万</text>
+              <text x="43" y="78" text-anchor="end" font-size="10.5" fill="#64748b">500万</text>
+              <text x="43" y="129" text-anchor="end" font-size="10.5" fill="#64748b">300万</text>
+              <text x="43" y="178" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f2942">100万</text>
 
-              <polyline fill="none" stroke="#059669" stroke-width="2.2" points="48.0,175.2 57.4,170.2 66.8,166.0 76.2,164.5 85.6,157.9 95.0,143.7 104.4,142.2 113.8,127.2 123.2,128.4 132.6,129.9 142.0,146.1 151.3,150.8 160.7,134.7 170.1,128.5 179.5,129.6 188.9,119.6 198.3,133.3 207.7,115.2 217.1,96.9 226.5,59.9 235.9,83.1 245.3,96.6 254.7,99.2 264.1,93.0 273.5,117.6 282.9,109.9 292.3,126.5 301.7,122.8 311.1,119.7 320.5,107.6 329.9,113.0 339.3,114.4 348.7,99.2 358.0,94.3 367.4,75.2 376.8,76.6 386.2,71.2 395.6,75.8 405.0,75.0 414.4,64.7 423.8,67.8 433.2,62.7 442.6,54.4 452.0,29.3"/>
-              <polyline fill="none" stroke="#10b981" stroke-width="2.0" stroke-dasharray="5,2" points="48.0,175.2 57.4,173.0 66.8,171.0 76.2,171.7 85.6,169.1 95.0,160.0 104.4,157.1 113.8,151.2 123.2,151.1 132.6,155.6 142.0,146.7 151.3,156.3 160.7,141.0 170.1,137.3 179.5,137.8 188.9,132.7 198.3,142.3 207.7,139.7 217.1,133.6 226.5,118.7 235.9,105.4 245.3,99.6 254.7,104.2 264.1,107.5 273.5,111.2 282.9,120.0 292.3,133.6 301.7,126.3 311.1,132.3 320.5,135.3 329.9,131.3 339.3,142.1 348.7,132.9 358.0,128.7 367.4,116.7 376.8,112.9 386.2,104.0 395.6,98.1 405.0,106.5 414.4,102.6 423.8,106.7 433.2,115.8 442.6,99.4 452.0,95.6"/>
-              <polyline fill="none" stroke="#1d4ed8" stroke-width="2.8" points="48.0,175.2 57.4,174.8 66.8,172.3 76.2,173.7 85.6,172.4 95.0,167.9 104.4,166.9 113.8,165.8 123.2,164.8 132.6,163.1 142.0,162.5 151.3,163.7 160.7,161.4 170.1,159.0 179.5,156.5 188.9,156.2 198.3,158.8 207.7,154.8 217.1,152.7 226.5,152.6 235.9,146.8 245.3,148.8 254.7,143.5 264.1,141.6 273.5,143.5 282.9,140.5 292.3,139.5 301.7,144.2 311.1,143.5 320.5,141.3 329.9,138.6 339.3,135.5 348.7,131.1 358.0,119.9 367.4,114.5 376.8,115.9 386.2,120.3 395.6,113.6 405.0,120.0 414.4,120.2 423.8,120.0 433.2,121.7 442.6,113.0 452.0,107.2"/>
-              <polyline fill="none" stroke="#3b82f6" stroke-width="2.2" points="48.0,175.2 57.4,174.3 66.8,173.0 76.2,173.1 85.6,170.5 95.0,167.9 104.4,161.4 113.8,160.1 123.2,160.8 132.6,165.9 142.0,161.2 151.3,164.5 160.7,162.6 170.1,160.4 179.5,161.2 188.9,158.7 198.3,163.9 207.7,163.3 217.1,163.7 226.5,163.2 235.9,159.0 245.3,161.8 254.7,163.8 264.1,164.0 273.5,162.9 282.9,162.9 292.3,164.0 301.7,164.1 311.1,163.1 320.5,160.0 329.9,158.6 339.3,157.6 348.7,153.1 358.0,149.4 367.4,142.1 376.8,135.1 386.2,134.0 395.6,127.2 405.0,128.5 414.4,120.9 423.8,123.8 433.2,127.9 442.6,115.4 452.0,109.2"/>
-              <polyline fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-dasharray="3,2" points="48.0,175.2 57.4,174.1 66.8,172.5 76.2,173.4 85.6,170.8 95.0,169.4 104.4,168.0 113.8,167.8 123.2,168.5 132.6,170.4 142.0,168.9 151.3,166.4 160.7,166.0 170.1,163.1 179.5,162.7 188.9,159.7 198.3,164.8 207.7,164.8 217.1,164.4 226.5,165.4 235.9,162.6 245.3,163.3 254.7,165.6 264.1,166.0 273.5,166.9 282.9,166.2 292.3,170.0 301.7,165.6 311.1,165.0 320.5,158.7 329.9,154.0 339.3,154.7 348.7,148.4 358.0,144.1 367.4,134.2 376.8,129.4 386.2,129.5 395.6,129.3 405.0,140.2 414.4,142.4 423.8,142.7 433.2,145.0 442.6,135.6 452.0,129.1"/>
-              <polyline fill="none" stroke="#d97706" stroke-width="1.8" points="48.0,175.2 57.4,176.8 66.8,175.5 76.2,172.5 85.6,170.6 95.0,166.3 104.4,164.8 113.8,163.4 123.2,166.7 132.6,165.1 142.0,165.0 151.3,165.0 160.7,164.5 170.1,163.6 179.5,165.9 188.9,163.0 198.3,169.5 207.7,168.4 217.1,169.3 226.5,168.9 235.9,166.2 245.3,168.3 254.7,167.5 264.1,166.7 273.5,164.2 282.9,165.7 292.3,162.0 301.7,162.5 311.1,159.6 320.5,158.2 329.9,156.1 339.3,156.6 348.7,155.7 358.0,156.9 367.4,156.3 376.8,156.0 386.2,157.6 395.6,157.2 405.0,161.1 414.4,165.5 423.8,164.1 433.2,169.3 442.6,167.4 452.0,166.9"/>
-              <polyline fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3" points="48.0,175.2 57.4,175.7 66.8,174.9 76.2,174.5 85.6,173.3 95.0,171.7 104.4,170.3 113.8,168.8 123.2,169.8 132.6,172.9 142.0,173.5 151.3,176.9 160.7,170.0 170.1,170.4 179.5,170.5 188.9,168.3 198.3,171.5 207.7,167.7 217.1,164.4 226.5,159.4 235.9,160.7 245.3,159.3 254.7,162.2 264.1,161.6 273.5,167.3 282.9,165.2 292.3,170.6 301.7,170.0 311.1,168.6 320.5,170.3 329.9,171.5 339.3,173.5 348.7,172.7 358.0,173.3 367.4,168.9 376.8,169.5 386.2,169.9 395.6,169.5 405.0,163.9 414.4,164.0 423.8,165.4 433.2,161.3 442.6,166.2 452.0,169.1"/>
-              <polyline fill="none" stroke="#dc2626" stroke-width="2.2" points="48.0,175.2 57.4,174.9 66.8,171.0 76.2,168.9 85.6,166.2 95.0,156.2 104.4,157.5 113.8,154.8 123.2,152.0 132.6,150.6 142.0,150.4 151.3,160.4 160.7,161.3 170.1,162.2 179.5,162.9 188.9,162.8 198.3,168.1 207.7,172.3 217.1,168.7 226.5,159.9 235.9,167.8 245.3,164.0 254.7,167.8 264.1,165.1 273.5,171.3 282.9,170.0 292.3,175.0 301.7,174.8 311.1,174.9 320.5,175.3 329.9,173.5 339.3,175.8 348.7,173.0 358.0,175.2 367.4,173.1 376.8,161.4 386.2,170.9 395.6,170.4 405.0,168.2 414.4,171.8 423.8,173.0 433.2,182.2 442.6,179.5 452.0,182.8"/>
+              <polyline fill="none" stroke="#059669" stroke-width="2.3" points="50.0,175.4 59.3,170.4 68.6,166.2 77.9,164.8 87.2,158.2 96.5,144.2 105.8,142.7 115.1,128.0 124.4,129.2 133.7,130.6 143.0,146.6 152.3,151.2 161.6,135.3 170.9,129.2 180.2,130.3 189.5,120.5 198.8,134.0 208.1,116.1 217.4,98.0 226.7,61.5 236.0,84.4 245.3,97.7 254.7,100.3 264.0,94.2 273.3,118.4 282.6,110.8 291.9,127.3 301.2,123.6 310.5,120.6 319.8,108.6 329.1,113.9 338.4,115.3 347.7,100.3 357.0,95.4 366.3,76.6 375.6,77.9 384.9,72.6 394.2,77.2 403.5,76.4 412.8,66.2 422.1,69.3 431.4,64.2 440.7,56.0 450.0,31.2"/>
+              <polyline fill="none" stroke="#10b981" stroke-width="2.1" stroke-dasharray="5,2" points="50.0,175.4 59.3,173.2 68.6,171.2 77.9,171.9 87.2,169.3 96.5,160.3 105.8,157.5 115.1,151.7 124.4,151.5 133.7,156.0 143.0,147.2 152.3,156.7 161.6,141.5 170.9,137.9 180.2,138.4 189.5,133.4 198.8,142.9 208.1,140.3 217.4,134.2 226.7,119.5 236.0,106.4 245.3,100.7 254.7,105.2 264.0,108.5 273.3,112.1 282.6,120.8 291.9,134.2 301.2,127.1 310.5,133.0 319.8,135.9 329.1,131.9 338.4,142.7 347.7,133.6 357.0,129.4 366.3,117.6 375.6,113.8 384.9,105.0 394.2,99.1 403.5,107.5 412.8,103.6 422.1,107.7 431.4,116.7 440.7,100.4 450.0,96.7"/>
+              <polyline fill="none" stroke="#1d4ed8" stroke-width="2.8" points="50.0,175.4 59.3,175.0 68.6,172.5 77.9,173.9 87.2,172.6 96.5,168.1 105.8,167.2 115.1,166.0 124.4,165.1 133.7,163.4 143.0,162.8 152.3,164.0 161.6,161.7 170.9,159.3 180.2,156.9 189.5,156.6 198.8,159.2 208.1,155.2 217.4,153.1 226.7,153.0 236.0,147.3 245.3,149.3 254.7,144.0 264.0,142.2 273.3,144.0 282.6,141.1 291.9,140.1 301.2,144.7 310.5,144.1 319.8,141.9 329.1,139.2 338.4,136.2 347.7,131.8 357.0,120.7 366.3,115.4 375.6,116.8 384.9,121.1 394.2,114.5 403.5,120.8 412.8,121.0 422.1,120.8 431.4,122.5 440.7,113.9 450.0,108.2"/>
+              <polyline fill="none" stroke="#3b82f6" stroke-width="2.2" points="50.0,175.4 59.3,174.5 68.6,173.2 77.9,173.3 87.2,170.7 96.5,168.1 105.8,161.7 115.1,160.4 124.4,161.2 133.7,166.2 143.0,161.5 152.3,164.8 161.6,162.9 170.9,160.8 180.2,161.5 189.5,159.0 198.8,164.2 208.1,163.6 217.4,164.0 226.7,163.5 236.0,159.4 245.3,162.1 254.7,164.1 264.0,164.3 273.3,163.2 282.6,163.2 291.9,164.3 301.2,164.4 310.5,163.4 319.8,160.3 329.1,158.9 338.4,158.0 347.7,153.6 357.0,149.8 366.3,142.7 375.6,135.7 384.9,134.6 394.2,127.9 403.5,129.2 412.8,121.7 422.1,124.6 431.4,128.6 440.7,116.3 450.0,110.1"/>
+              <polyline fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3" points="50.0,175.4 59.3,175.9 68.6,175.1 77.9,174.7 87.2,173.5 96.5,171.9 105.8,170.5 115.1,169.0 124.4,170.1 133.7,173.1 143.0,173.6 152.3,177.0 161.6,170.3 170.9,170.6 180.2,170.7 189.5,168.5 198.8,171.7 208.1,168.0 217.4,164.6 226.7,159.8 236.0,161.0 245.3,159.7 254.7,162.5 264.0,161.9 273.3,167.5 282.6,165.4 291.9,170.8 301.2,170.3 310.5,168.8 319.8,170.5 329.1,171.7 338.4,173.7 347.7,172.9 357.0,173.5 366.3,169.1 375.6,169.8 384.9,170.1 394.2,169.8 403.5,164.2 412.8,164.3 422.1,165.7 431.4,161.6 440.7,166.5 450.0,169.3"/>
+              <polyline fill="none" stroke="#dc2626" stroke-width="2.4" points="50.0,175.4 59.3,175.1 68.6,171.2 77.9,169.1 87.2,166.5 96.5,156.6 105.8,157.8 115.1,155.2 124.4,152.4 133.7,151.0 143.0,150.8 152.3,160.7 161.6,161.6 170.9,162.5 180.2,163.2 189.5,163.1 198.8,168.4 208.1,172.5 217.4,169.0 226.7,160.2 236.0,168.1 245.3,164.3 254.7,168.0 264.0,165.4 273.3,171.5 282.6,170.2 291.9,175.2 301.2,175.0 310.5,175.1 319.8,175.4 329.1,173.7 338.4,176.0 347.7,173.2 357.0,175.4 366.3,173.2 375.6,161.8 384.9,171.1 394.2,170.6 403.5,168.4 412.8,172.0 422.1,173.2 431.4,182.2 440.7,179.6 450.0,182.9"/>
 
-              <text x="456" y="29" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">美的 6.71x</text>
-              <text x="456" y="92" text-anchor="end" font-size="10.5" font-weight="700" fill="#10b981">招行 4.12x</text>
-              <text x="456" y="116" text-anchor="end" font-size="10.5" font-weight="800" fill="#1d4ed8">长电 3.66x / 工行 3.59x</text>
-              <text x="456" y="136" text-anchor="end" font-size="10.5" font-weight="700" fill="#0ea5e9">宁沪 2.81x</text>
-              <text x="456" y="167" text-anchor="end" font-size="10.5" fill="#64748b">大秦 1.33x / 沪深300 1.24x</text>
-              <text x="456" y="185" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">上汽 0.70x</text>
+              <text x="452" y="30" text-anchor="end" font-size="10.5" font-weight="800" fill="#059669">美的 671万</text>
+              <text x="452" y="92" text-anchor="end" font-size="10.5" font-weight="800" fill="#10b981">招行 412万</text>
+              <text x="452" y="116" text-anchor="end" font-size="10.5" font-weight="800" fill="#1d4ed8">长电 366万 / 工行 359万</text>
+              <text x="452" y="167" text-anchor="end" font-size="10.5" fill="#64748b">大盘 124万</text>
+              <text x="452" y="185" text-anchor="end" font-size="10.5" font-weight="800" fill="#dc2626">上汽 只剩70万</text>
 
-              <text x="48" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2016</text>
-              <text x="130" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2018</text>
-              <text x="212" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2020</text>
-              <text x="294" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2022</text>
-              <text x="376" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2024</text>
-              <text x="452" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2026</text>
+              <text x="50" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2016年</text>
+              <text x="130" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2018年</text>
+              <text x="210" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2020年</text>
+              <text x="290" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2022年</text>
+              <text x="370" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2024年</text>
+              <text x="450" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2026年</text>
             </svg>
           </div>
         </div>
 
-        <!-- SVG CHART 4: Core Dividend Yield vs China 10Y Gov Bond Yield Spread -->
+        <!-- 图 2：每年到手分红涨了还是缩水了 -->
         <div class="card">
-          <div class="card-title">
-            <span>图 4：核心永续底仓股息率 vs 中国 10 年期国债收益率（2016–2026）</span>
-          </div>
-          <div class="card-sub">无风险利率从 3.88% 降至 1.51%：哪怕底仓股息率收敛至 ~3.7%，超额利差仍达 +225bp</div>
+          <div class="card-title"><span>真账本图 2：如果第一年领 1 万分红，10 年后每年能领多少？</span></div>
+          <div class="card-sub">好公司每年给你的“工资”越来越多；踩坑公司给你的分红越领越少</div>
           <div class="chart-legend">
-            <span class="legend-item"><i class="legend-dot" style="background:#1d4ed8;"></i>核心底仓均股息率（工行/长电/宁沪/招行）</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#dc2626;"></i>中国 10 年期国债收益率</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#bfdbfe;"></i>股权吃息超额利差带</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#059669;"></i>招行(变2.9万)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#2563eb;"></i>工行(变1.33万)/宁沪高速(变1.23万)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#d97706;"></i>大秦铁路(缩成0.49万)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#dc2626;"></i>上汽(缩成0.2万)</span>
           </div>
           <div class="chart-box">
             <svg viewBox="0 0 480 230" width="100%">
-              <!-- Grid: 0%->185, 2%->133, 4%->81, 6%->29 -->
-              <line x1="46" y1="29" x2="454" y2="29" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="81" x2="454" y2="81" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="133" x2="454" y2="133" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-              <line x1="46" y1="185" x2="454" y2="185" stroke="#64748b" stroke-width="1.4"/>
-              <text x="40" y="33" text-anchor="end" font-size="10.5" fill="#64748b">6.0%</text>
-              <text x="40" y="85" text-anchor="end" font-size="10.5" fill="#64748b">4.0%</text>
-              <text x="40" y="137" text-anchor="end" font-size="10.5" fill="#64748b">2.0%</text>
-              <text x="40" y="189" text-anchor="end" font-size="10.5" fill="#64748b">0.0%</text>
+              <line x1="48" y1="35" x2="454" y2="35" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+              <line x1="48" y1="85" x2="454" y2="85" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+              <line x1="48" y1="135" x2="454" y2="135" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <line x1="48" y1="185" x2="454" y2="185" stroke="#64748b" stroke-width="1.4"/>
+              <text x="43" y="39" text-anchor="end" font-size="10.5" fill="#64748b">3.0万</text>
+              <text x="43" y="89" text-anchor="end" font-size="10.5" fill="#64748b">2.0万</text>
+              <text x="43" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f2942">1.0万</text>
+              <text x="43" y="189" text-anchor="end" font-size="10.5" fill="#64748b">0元</text>
 
-              <!-- Shaded spread -->
-              <polygon points="52,75.8 91,81.3 130,88.5 169,80.5 208,81.8 247,58.9 286,54.5 325,76.1 364,88.8 403,76.3 442,87.2 442,145.7 403,136.9 364,141.3 325,118.4 286,111.2 247,112.7 208,103.4 169,103.4 130,101.0 91,84.1 52,106.7" fill="#dbeafe" opacity="0.65"/>
-              <polyline fill="none" stroke="#1d4ed8" stroke-width="2.6" points="52,75.8 91,81.3 130,88.5 169,80.5 208,81.8 247,58.9 286,54.5 325,76.1 364,88.8 403,76.3 442,87.2"/>
-              <polyline fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" points="52,106.7 91,84.1 130,101.0 169,103.4 208,103.4 247,112.7 286,111.2 325,118.4 364,141.3 403,136.9 442,145.7"/>
+              <polyline fill="none" stroke="#059669" stroke-width="2.6" points="52.0,135.0 91.5,131.4 131.0,124.2 170.5,116.9 210.0,98.0 249.5,94.2 289.0,74.7 328.5,59.0 368.0,42.1 407.5,40.1 447.0,38.9"/>
+              <polyline fill="none" stroke="#2563eb" stroke-width="2.6" points="52.0,135.0 91.5,134.8 131.0,133.4 170.5,131.3 210.0,128.7 249.5,128.0 289.0,122.2 328.5,120.0 368.0,119.3 407.5,119.0 447.0,118.5"/>
+              <polyline fill="none" stroke="#3b82f6" stroke-width="2.0" stroke-dasharray="4,2" points="52.0,135.0 91.5,132.5 131.0,130.0 170.5,127.5 210.0,127.5 249.5,127.5 289.0,127.5 328.5,127.5 368.0,126.2 407.5,123.8 447.0,123.8"/>
+              <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="52.0,135.0 91.5,157.2 131.0,132.8 170.5,131.7 210.0,131.7 249.5,131.7 289.0,131.7 328.5,131.7 368.0,142.6 407.5,155.1 447.0,160.3"/>
+              <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="52.0,135.0 91.5,124.3 131.0,117.7 170.5,138.7 210.0,152.7 249.5,162.2 289.0,159.9 328.5,172.6 368.0,171.4 407.5,181.8 447.0,175.2"/>
 
-              <!-- Key annotations -->
-              <circle cx="91" cy="84.1" r="3.5" fill="#dc2626"/>
-              <text x="95" y="97.1" font-size="10" font-weight="700" fill="#dc2626">2017国债 3.88%</text>
+              <text x="450" y="36" text-anchor="end" font-size="10.5" font-weight="800" fill="#059669">招行 每年领 2.92万</text>
+              <text x="450" y="114" text-anchor="end" font-size="10.5" font-weight="800" fill="#2563eb">工行 1.33万 / 宁沪 1.23万</text>
+              <text x="450" y="156" text-anchor="end" font-size="10.5" font-weight="800" fill="#d97706">大秦铁路 只剩 0.49万</text>
+              <text x="450" y="179" text-anchor="end" font-size="10.5" font-weight="800" fill="#dc2626">上汽集团 只剩 0.2万</text>
 
-              <circle cx="442" cy="87.2" r="4" fill="#1d4ed8"/>
-              <text x="436" y="79.2" text-anchor="end" font-size="10.5" font-weight="800" fill="#1d4ed8">底仓均值 3.76%</text>
-
-              <circle cx="442" cy="145.7" r="4" fill="#dc2626"/>
-              <text x="436" y="159.7" text-anchor="end" font-size="10.5" font-weight="800" fill="#dc2626">10Y国债 1.51%</text>
-
-              <text x="52" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2016</text>
-              <text x="130" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2018</text>
-              <text x="208" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2020</text>
-              <text x="286" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2022</text>
-              <text x="364" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2024</text>
-              <text x="442" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2026</text>
+              <text x="52" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2015年</text>
+              <text x="131" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2017年</text>
+              <text x="210" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2019年</text>
+              <text x="289" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2021年</text>
+              <text x="368" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2023年</text>
+              <text x="447" y="206" text-anchor="middle" font-size="10.5" fill="#64748b">2025年</text>
             </svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. PART 03: TWO TIER CORE POOLS -->
-    <section id="core-pools">
-      <div class="section-head">
-        <div>
-          <span class="section-tag">Part 03 · Verified Target Universe</span>
-          <h2 class="section-title">全量筛选胜出名单：第一梯队（永续底仓）与第二梯队（高息增强）</h2>
-          <p class="section-desc">所有价格、常态股息率、ROE、分红回撤与三季报业绩均核实至 2026-12-18</p>
-        </div>
-      </div>
+    <!-- 问题 3：我现在应不应该买？ -->
+    <section id="q3">
+      <span class="section-tag">问题 03</span>
+      <h2 class="section-title">今天（2026 年 12 月）我应不应该买？</h2>
+      <p class="section-desc">明确回答：<strong>应该买，但不能闭着眼一把全买进去，要“分两步买”。</strong></p>
 
-      <!-- TIER 1 TABLE -->
-      <div class="card" style="margin-bottom: 18px;">
-        <div class="card-title">
-          <span>第一梯队：20 年“类永续债”核心底仓池（商业模式不可颠覆 + 极低波动 + 分红零大削减）</span>
-          <span class="verdict-badge badge-green" style="margin-bottom:0;">主力压舱石（建议占吃息仓 60%）</span>
+      <div class="grid-2">
+        <div class="verdict-card verdict-green">
+          <span class="badge badge-green">为什么要买？（对比银行存款和国债）</span>
+          <h3>存银行/买国债利息只剩 1.5%，好股票分红是它的 2.5～3 倍</h3>
+          <p>截至今天（2026 年 12 月 18 日），国家 10 年期国债一年利息只有 <strong>1.51%</strong>（100 万存一年才给 1.51 万利息）。而我们筛出来的这几家顶尖公司，每年现金分红还有 <strong>3.3%～4.7%</strong>（100 万一年能分 <strong>3.3 万～4.7 万</strong>现金），长期看优势非常明显。</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>代码 / 名称</th>
-                <th>最新价</th>
-                <th>连续派息</th>
-                <th>10年均息</th>
-                <th>当前常态股息率</th>
-                <th>10年分红最大回撤</th>
-                <th>5年分红率 / ROE</th>
-                <th>26Q3净利同比</th>
-                <th>10年纯吃息回本</th>
-                <th>11年年化 / 波动 / 最大回撤</th>
-                <th>20 年永续护城河与买点边界</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-best">
-                <td><span class="code-pill">600900</span> <strong>长江电力</strong></td>
-                <td class="num">30.44</td>
-                <td class="num">15/15年</td>
-                <td class="num">3.58%</td>
-                <td class="pos">3.29%</td>
-                <td class="pos">-6.2%</td>
-                <td class="num">74.2% / 13.9%</td>
-                <td class="num">-6.6%</td>
-                <td class="pos">60.1%</td>
-                <td class="num">11.9% / <strong>16.8%</strong> / <span class="pos">-17.5%</span></td>
-                <td>六座大坝自然垄断、零燃料成本；现价票息偏薄，回调至 ≥3.6% 更佳</td>
-              </tr>
-              <tr class="row-best">
-                <td><span class="code-pill">600941</span> <strong>中国移动</strong></td>
-                <td class="num">103.52</td>
-                <td class="num">5/5年(港20年+)</td>
-                <td class="num">4.23%</td>
-                <td class="pos">4.54%</td>
-                <td class="pos">0.0%</td>
-                <td class="num">65.4% / 10.1%</td>
-                <td class="num">-7.9%</td>
-                <td class="num">回A未满10年</td>
-                <td class="num">18.0% / 24.2% / <span class="pos">-22.7%</span></td>
-                <td>国家通信算力网络寡头、净现金巨无霸；当前 A 股票息性价比最优</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601328</span> <strong>交通银行</strong></td>
-                <td class="num">8.61</td>
-                <td class="num">15/15年</td>
-                <td class="num">5.45%</td>
-                <td class="pos">3.77% (TTM 3.91%)</td>
-                <td class="num">-14.3%</td>
-                <td class="num">30.1% / 9.6%</td>
-                <td class="pos">+6.1%</td>
-                <td class="pos">54.3%</td>
-                <td class="num">9.3% / <strong>16.8%</strong> / <span class="pos">-27.5%</span></td>
-                <td>国有五大行中当前 A 股股息率最高，30% 分红率留有 3 倍安全垫</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601658</span> <strong>邮储银行</strong></td>
-                <td class="num">5.58</td>
-                <td class="num">7/7年</td>
-                <td class="num">4.59%</td>
-                <td class="pos">3.91% (TTM 4.09%)</td>
-                <td class="pos">0.0%</td>
-                <td class="num">30.0% / 10.6%</td>
-                <td class="pos">+4.6%</td>
-                <td class="num">19年底回A</td>
-                <td class="num">5.1% / 22.9% / -32.4%</td>
-                <td>下沉零售储蓄网点护城河，当前六大行中 A 股票息第一</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601398</span> <strong>工商银行</strong></td>
-                <td class="num">8.73</td>
-                <td class="num">15/15年</td>
-                <td class="num">4.86%</td>
-                <td class="pos">3.55% (TTM 3.67%)</td>
-                <td class="pos">0.0%</td>
-                <td class="num">30.0% / 10.7%</td>
-                <td class="pos">+5.8%</td>
-                <td class="pos">62.4%</td>
-                <td class="num">12.0% / <strong>17.2%</strong> / -34.4%</td>
-                <td>国家金融信用底座，10 年零降息；如有港股通买工行 H 股可多吃 ~100bp</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601288</span> <strong>农业银行</strong></td>
-                <td class="num">7.38</td>
-                <td class="num">15/15年</td>
-                <td class="num">5.07%</td>
-                <td class="num">3.38% (TTM 3.52%)</td>
-                <td class="pos">-2.5%</td>
-                <td class="num">30.0% / 10.9%</td>
-                <td class="pos">+7.1%</td>
-                <td class="pos">65.4%</td>
-                <td class="num">14.2% / <strong>17.2%</strong> / -28.8%</td>
-                <td>县域负债成本最低，近 3 年涨幅最大致 A 股静态股息率略收敛</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601939</span> <strong>建设银行</strong></td>
-                <td class="num">11.55</td>
-                <td class="num">15/15年</td>
-                <td class="num">4.82%</td>
-                <td class="num">3.37% (TTM 3.50%)</td>
-                <td class="pos">-3.5%</td>
-                <td class="num">30.0% / 11.4%</td>
-                <td class="pos">+6.5%</td>
-                <td class="pos">61.9%</td>
-                <td class="num">12.5% / 19.6% / -36.6%</td>
-                <td>大行 ROE 标杆；同样优先关注回调 ≥3.8% 或港股通建行 H 股折价</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601988</span> <strong>中国银行</strong></td>
-                <td class="num">6.84</td>
-                <td class="num">15/15年</td>
-                <td class="num">5.06%</td>
-                <td class="num">3.31% (TTM 3.45%)</td>
-                <td class="pos">-6.6%</td>
-                <td class="num">30.0% / 10.1%</td>
-                <td class="pos">+5.5%</td>
-                <td class="pos">53.6%</td>
-                <td class="num">11.2% / <strong>16.6%</strong> / <span class="pos">-27.1%</span></td>
-                <td>全球跨境外币业务壁垒，全市场年化波动率最低(16.6%)</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">600377</span> <strong>宁沪高速</strong></td>
-                <td class="num">14.05</td>
-                <td class="num">15/15年</td>
-                <td class="num">4.39%</td>
-                <td class="num">3.49%</td>
-                <td class="pos">0.0%</td>
-                <td class="num">54.4% / 12.7%</td>
-                <td class="num">+0.4%</td>
-                <td class="pos">55.8%</td>
-                <td class="num">10.0% / 18.8% / <span class="pos">-27.5%</span></td>
-                <td>疫情免费期亦零减息；10 年极稳，20 年需关注路产收费到期续建资本开支</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
 
-      <!-- TIER 2 TABLE -->
-      <div class="card">
-        <div class="card-title">
-          <span>第二梯队：高息成长增强池（当前股息率 3.9%–5.5% + 高 ROE，但需承受 -35%~-60% 历史净值波动）</span>
-          <span class="verdict-badge badge-blue" style="margin-bottom:0;">收益增强仓（建议占吃息仓 40%）</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>代码 / 名称</th>
-                <th>最新价</th>
-                <th>当前常态股息率</th>
-                <th>10年均息</th>
-                <th>10年DPS复合增速</th>
-                <th>10年分红最大回撤</th>
-                <th>5年分红率 / ROE</th>
-                <th>26Q3净利同比</th>
-                <th>10年纯吃息回本</th>
-                <th>11年年化 / 最大回撤</th>
-                <th>配置定位与 20 年风险边界</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-best">
-                <td><span class="code-pill">600036</span> <strong>招商银行</strong></td>
-                <td class="num">42.78</td>
-                <td class="pos">4.71%</td>
-                <td class="num">3.90%</td>
-                <td class="pos">+12.4%</td>
-                <td class="pos">0.0%</td>
-                <td class="num">33.2% / <strong>15.6%</strong></td>
-                <td class="pos">+2.4%</td>
-                <td class="pos">82.3%</td>
-                <td class="num">13.1% / -50.9%</td>
-                <td>零售银行之王，ROE×低分红率保障内生增长，当前股息率反超大行 100bp+</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">600919</span> <strong>江苏银行</strong></td>
-                <td class="num">13.40</td>
-                <td class="pos">4.21%</td>
-                <td class="num">4.69%</td>
-                <td class="pos">+14.9%</td>
-                <td class="num">-18.2%</td>
-                <td class="num">30.0% / <strong>13.7%</strong></td>
-                <td class="pos">+8.2%</td>
-                <td class="num">41.4%</td>
-                <td class="num">9.4% / -56.9%</td>
-                <td>长三角头部城商行（同梯队 <strong>南京银行 601009</strong> 常态股息 4.07%、26Q3 净利 +8.0%、回撤 -35.2%）</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601166</span> <strong>兴业银行</strong></td>
-                <td class="num">19.32</td>
-                <td class="pos">5.52%</td>
-                <td class="num">4.79%</td>
-                <td class="pos">+6.8%</td>
-                <td class="num">-12.5%</td>
-                <td class="num">27.8% / 11.5%</td>
-                <td class="amb">-3.8%</td>
-                <td class="pos">54.2%</td>
-                <td class="num">6.5% / -40.6%</td>
-                <td>主流银行高票息代表（另有 <strong>沪农商行 601825</strong> 股息 4.40%，26Q3 +1.1%），需跟踪息差企稳</td>
-              </tr>
-              <tr class="row-best">
-                <td><span class="code-pill">000333</span> <strong>美的集团</strong></td>
-                <td class="num">93.30</td>
-                <td class="pos">4.61%</td>
-                <td class="num">3.47%</td>
-                <td class="pos">+17.1%</td>
-                <td class="pos">0.0%</td>
-                <td class="num">63.1% / <strong>21.9%</strong></td>
-                <td class="pos">+9.3%</td>
-                <td class="pos">73.0%</td>
-                <td class="num">19.4% / -60.5%</td>
-                <td>全球家电与工业B端现金牛；显著优于格力(000651虽息率7.58%，但26Q3净利-19.5%)</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">601088</span> <strong>中国神华</strong></td>
-                <td class="num">50.99</td>
-                <td class="pos">3.94%</td>
-                <td class="pos">5.88%</td>
-                <td class="pos">+15.3%</td>
-                <td class="amb">-21.2%</td>
-                <td class="num">80.8% / 14.5%</td>
-                <td class="pos">+3.8%</td>
-                <td class="pos">119.7%</td>
-                <td class="num">20.6% / -43.5%</td>
-                <td>煤电运一体化长协底座（回A能源巨头 <strong>中国海油 600938</strong> TTM 4.34%/ROE 20.1%），受远期能源价格约束</td>
-              </tr>
-              <tr>
-                <td><span class="code-pill">600350</span> <strong>山东高速</strong></td>
-                <td class="num">10.59</td>
-                <td class="pos">3.97%</td>
-                <td class="num">4.85%</td>
-                <td class="pos">+10.6%</td>
-                <td class="pos">-9.2%</td>
-                <td class="num">63.0% / 9.0%</td>
-                <td class="amb">-7.1%</td>
-                <td class="pos">53.2%</td>
-                <td class="num">9.9% / -41.8%</td>
-                <td>京台/济青干线改扩建完成释放通行量（同业 <strong>皖通高速 600012</strong> 息率 3.68%，26Q3 +18.3%）</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="verdict-card verdict-amber">
+          <span class="badge badge-amber">为什么不能一次性全仓追？（大实话提醒）</span>
+          <h3>四大行和长江电力前两年涨多了，现在分两批进最聪明</h3>
+          <p>过去两三年大家嫌存款利息低，都在抢<strong>工农中建四大行和长江电力</strong>，它们股价翻了一倍，导致现在买进去的分红回报率从以前的 5% 降到了 <strong>3.3%～3.6%</strong>。所以：</p>
+          <ul class="verdict-list">
+            <li><strong>现在就能下手买的</strong>：分红率还在 <strong>4.5%～4.7%</strong> 的（中国移动、招商银行、美的集团）。</li>
+            <li><strong>先买一点、等跌了再补的</strong>：分红率在 <strong>3.3%～3.8%</strong> 的（长江电力、四大行/交通银行），等大盘回调跌个 8%–10% 再大买。</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 6. INTERACTIVE 20-YEAR DIVIDEND CALCULATOR -->
-    <section id="calculator">
-      <div class="section-head">
+    <!-- 问题 4：到底应该买哪几只？（直接抄作业） -->
+    <section id="q4">
+      <span class="section-tag">问题 04 · 直接抄作业</span>
+      <h2 class="section-title">如果我要长期拿 10～20 年，到底买哪几只？</h2>
+      <p class="section-desc">不给你列几十只挑花眼。从全 A 股 5,675 家公司里层层淘汰后，普通人长期吃分红，<strong>配齐下面这 5 只就够了</strong>（按 100 万本金举例怎么分）：</p>
+
+      <!-- 第 1 只：中国移动 -->
+      <div class="stock-card buy-now">
         <div>
-          <span class="section-tag">Part 04 · Interactive Simulator</span>
-          <h2 class="section-title">交互式 10–25 年“躺平吃息 vs 分红复投”现金流推演器</h2>
-          <p class="section-desc">一键带入真实回测组合参数，直观推演不同买入股息率与分红增速下的回本周期与月均被动收入</p>
+          <div><span class="stock-name">1. 中国移动</span><span class="stock-code">600941</span></div>
+          <span class="stock-weight">建议仓位：25%（100万配25万）</span>
+        </div>
+        <div class="stock-story">
+          <strong>靠什么赚钱、为什么 20 年倒不了：</strong>全国十几亿人每个月雷打不动交话费、宽带费、企业云网费，国家通信命脉，账上全是现金不欠债，在香港已经连续稳稳分红超过 20 年。<br/>
+          <strong>分红稳不稳：</strong>赚 100 块拿 65～70 块分给股东，回 A 股以来年年涨分红，中途股价最大跌幅只有 22.7%，睡觉极踏实。
+        </div>
+        <div class="stock-action-box">
+          <div>当前每年分红率：<span class="stock-yield-big">4.54%</span></div>
+          <div style="margin-top:4px; color:var(--ink-3);">今日股价：103.52 元</div>
+          <div style="margin-top:6px;"><span class="badge badge-green" style="margin:0;">★ 现在就能分批买</span></div>
         </div>
       </div>
+
+      <!-- 第 2 只：长江电力 -->
+      <div class="stock-card wait-dip">
+        <div>
+          <div><span class="stock-name">2. 长江电力</span><span class="stock-code">600900</span></div>
+          <span class="stock-weight">建议仓位：25%（100万配25万）</span>
+        </div>
+        <div class="stock-story">
+          <strong>靠什么赚钱、为什么 20 年倒不了：</strong>手握三峡、白鹤滩等长江上 6 座巨型水电站。只要天还下雨、长江水还在流，它就能发电收钱，<strong>不用买煤烧煤，零燃料成本</strong>，大坝折旧完就是纯印钞机。<br/>
+          <strong>分红稳不稳：</strong>A 股最稳记录保持者——过去 11 年连本带息涨到 3.66 倍，中途最惨才跌过 <strong>17.5%</strong>。
+        </div>
+        <div class="stock-action-box">
+          <div>当前每年分红率：<span class="stock-yield-big" style="color:var(--amber);">3.29%</span></div>
+          <div style="margin-top:4px; color:var(--ink-3);">今日股价：30.44 元</div>
+          <div style="margin-top:6px;"><span class="badge badge-amber" style="margin:0;">先买小半仓，跌破 28 元重点加</span></div>
+        </div>
+      </div>
+
+      <!-- 第 3 只：交通银行 / 工商银行 -->
+      <div class="stock-card wait-dip">
+        <div>
+          <div><span class="stock-name">3. 交通银行</span><span class="stock-code">601328</span><br/><span style="font-size:13px;color:var(--ink-3);">（或 工商银行 601398）</span></div>
+          <span class="stock-weight">建议仓位：20%（100万配20万）</span>
+        </div>
+        <div class="stock-story">
+          <strong>靠什么赚钱、为什么 20 年倒不了：</strong>国有五大行，国家金融底座。最安全的一点是：它们每年<strong>只拿利润的 30% 出来分红</strong>（留了 70% 当安全垫），哪怕遇到经济不好利润跌一点，分给你的钱一分都不会少（工行过去 10 年分红 0 下调）。<br/>
+          <strong>为什么优先交行（或邮储 601658）：</strong>工农中建这两年涨得太猛，分红率降到了 3.3%～3.6%；同为国有大行的<strong>交通银行（3.77%）和邮储银行（3.91%）</strong>目前利息更厚。
+        </div>
+        <div class="stock-action-box">
+          <div>当前每年分红率：<span class="stock-yield-big" style="color:var(--amber);">3.77%</span></div>
+          <div style="margin-top:4px; color:var(--ink-3);">交行 8.61 元（工行 8.73 元 / 3.55%）</div>
+          <div style="margin-top:6px;"><span class="badge badge-amber" style="margin:0;">先买一半，回调到 4% 息率补满</span></div>
+        </div>
+      </div>
+
+      <!-- 第 4 只：招商银行 -->
+      <div class="stock-card buy-now">
+        <div>
+          <div><span class="stock-name">4. 招商银行</span><span class="stock-code">600036</span></div>
+          <span class="stock-weight">建议仓位：20%（100万配20万）</span>
+        </div>
+        <div class="stock-story">
+          <strong>靠什么赚钱、为什么选它：</strong>中国赚钱能力最强、服务最好的零售银行。过去 10 年不仅年年分红一分没降，而且<strong>每年给你的分红涨了整整 2.9 倍</strong>（10 年前买 100 万，光现金分红已经拿回 82.3 万！）。<br/>
+          <strong>唯一要注意的：</strong>它股价平时波动比四大行大（历史上熊市最多跌过一半），买它要做好“不管股价怎么晃，我就死拿吃它近 5% 分红”的心理准备。
+        </div>
+        <div class="stock-action-box">
+          <div>当前每年分红率：<span class="stock-yield-big">4.71%</span></div>
+          <div style="margin-top:4px; color:var(--ink-3);">今日股价：42.78 元</div>
+          <div style="margin-top:6px;"><span class="badge badge-green" style="margin:0;">★ 比四大行利息高，现在能买</span></div>
+        </div>
+      </div>
+
+      <!-- 第 5 只：美的集团 / 宁沪高速 二选一 -->
+      <div class="stock-card buy-now">
+        <div>
+          <div><span class="stock-name">5. 美的集团</span><span class="stock-code">000333</span><br/><span style="font-size:13px;color:var(--ink-3);">（求极稳可换 宁沪高速 600377）</span></div>
+          <span class="stock-weight">建议仓位：10%（100万配10万）</span>
+        </div>
+        <div class="stock-story">
+          <strong>两个选择看性格：</strong><br/>
+          • 想<strong>利息高 + 分红年年涨</strong>选<strong>美的集团</strong>：全球家电霸主，连续 10 年分红只涨不跌，今年利润还在涨 9.3%（千万别贪 7.5% 分红去买格力，格力今年前三季度利润跌了近 20%）。<br/>
+          • 想<strong>股价波动极小</strong>选<strong>宁沪高速（600377，现价 14.05 元，真实分红率 3.49%）</strong>：上海到南京最繁忙高速，疫情免费通行那年都没少分一分钱。（注：软件显示它分红 5.27% 是因为它今年第一次加发半年分红算重了，按 3.5% 算才准）。
+        </div>
+        <div class="stock-action-box">
+          <div>美的当前分红率：<span class="stock-yield-big">4.61%</span></div>
+          <div style="margin-top:4px; color:var(--ink-3);">美的今日股价：93.30 元</div>
+          <div style="margin-top:6px;"><span class="badge badge-green" style="margin:0;">★ 美的现价可买 / 宁沪等13元下</span></div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>如果你嫌买 5 只股票还是麻烦，有没有“一键打包”的懒人办法？</strong><br/>
+        有，可以直接搜场内 ETF 基金（比如<strong>红利低波 ETF</strong>），相当于一篮子买了 50 只高分红低波动股票，当前分红率也在 4%–4.5% 左右。缺点是 ETF 会按死规矩定期纳入煤炭、钢铁这类周期股，长期 15–20 年的纯粹度不如上面这 5 只“国家命脉收租组合”，但胜在省心、不怕单只公司出意外。
+      </div>
+    </section>
+
+    <!-- 5. 大白话分红计算器 -->
+    <section id="calc">
+      <span class="section-tag">问题 05 · 自己动手算</span>
+      <h2 class="section-title">算算你的本金每年能领多少“躺平生活费”？</h2>
+      <p class="section-desc">拖动滑块，看看投进去的钱每年能给你发多少现金（默认已填好上面 5 只组合的平均水平：4.2% 起步分红 + 每年分红涨 4%）：</p>
 
       <div class="card">
         <div class="preset-bar">
-          <button class="preset-btn active" onclick="applyPreset(500, 4.1, 4.5, 15, this)">★ 推荐均衡底仓（60%永续+40%增强：4.1%息 / +4.5%增长）</button>
-          <button class="preset-btn" onclick="applyPreset(500, 3.5, 3.5, 20, this)">纯水电+四大行现价（3.5%息 / +3.5%增长 / 20年）</button>
-          <button class="preset-btn" onclick="applyPreset(500, 4.6, 6.0, 15, this)">移动+招行+美的增强（4.6%息 / +6.0%增长）</button>
-          <button class="preset-btn" onclick="applyPreset(500, 7.5, -8.0, 15, this)">⚠️ 伪高息价值陷阱模拟（7.5%息 / 每年衰退-8%）</button>
-        </div>
-
-        <!-- Dynamic Stacked Bar -->
-        <div style="font-size:12.5px; color:var(--ink-3); font-weight:600;">期末资产/累计现金流构成比例（实时联动）：</div>
-        <div class="gantt">
-          <div id="barPrincipal" style="width: 55%; background: #1e3a5f;">初始本金</div>
-          <div id="barDivCash" style="width: 45%; background: #059669;">累计分红收益</div>
+          <button class="preset-btn active" onclick="applyPreset(100, 4.2, 4.0, 15, this)">★ 上面 5 只抄作业组合（投100万 / 4.2%分红 / 每年涨4%）</button>
+          <button class="preset-btn" onclick="applyPreset(300, 4.2, 4.0, 20, this)">投 300 万养老收租 20 年</button>
+          <button class="preset-btn" onclick="applyPreset(100, 7.5, -8.0, 15, this)">⚠️ 反面教材：贪 7.5% 买到衰退高息坑（每年缩水8%）</button>
         </div>
 
         <div class="calc-grid">
           <div>
             <div class="slider-group">
               <div class="slider-head">
-                <span>初始投入本金（万元）</span>
-                <span id="lblCap">500 万元</span>
+                <span>你准备投多少本金？</span>
+                <span id="lblCap">100 万元</span>
               </div>
-              <input type="range" id="slCap" min="50" max="3000" step="50" value="500" oninput="runCalc()"/>
+              <input type="range" id="slCap" min="10" max="2000" step="10" value="100" oninput="runCalc()"/>
             </div>
 
             <div class="slider-group">
               <div class="slider-head">
-                <span>买入常态股息率（%）</span>
-                <span id="lblYld">4.1%</span>
+                <span>买进时的每年分红率</span>
+                <span id="lblYld">4.2%</span>
               </div>
-              <input type="range" id="slYld" min="2.0" max="9.0" step="0.1" value="4.1" oninput="runCalc()"/>
+              <input type="range" id="slYld" min="2.0" max="9.0" step="0.1" value="4.2" oninput="runCalc()"/>
             </div>
 
             <div class="slider-group">
               <div class="slider-head">
-                <span>每股分红年复合增速（DPS CAGR，负值模拟陷阱衰退）</span>
-                <span id="lblGrw">+4.5% / 年</span>
+                <span>公司分红每年能涨多少？（好公司+3%~5%，踩坑股为负数）</span>
+                <span id="lblGrw">+4.0% / 年</span>
               </div>
-              <input type="range" id="slGrw" min="-12.0" max="12.0" step="0.5" value="4.5" oninput="runCalc()"/>
+              <input type="range" id="slGrw" min="-10.0" max="10.0" step="0.5" value="4.0" oninput="runCalc()"/>
             </div>
 
             <div class="slider-group">
               <div class="slider-head">
-                <span>持有年限（年）</span>
+                <span>准备拿多少年？</span>
                 <span id="lblYrs">15 年</span>
               </div>
               <input type="range" id="slYrs" min="5" max="25" step="1" value="15" oninput="runCalc()"/>
             </div>
 
             <div class="slider-group">
-              <div class="slider-head"><span>分红处置方式</span></div>
+              <div class="slider-head"><span>每年分到的现金你怎么处理？</span></div>
               <div class="mode-switch">
-                <button class="mode-btn active" id="btnTakeCash" onclick="setMode(false)">只吃现金不复投（当生活费/自由现金流）</button>
-                <button class="mode-btn" id="btnReinvest" onclick="setMode(true)">分红全额免税复投（滚雪球）</button>
+                <button class="mode-btn active" id="btnTakeCash" onclick="setMode(false)">直接取出来花（当生活费）</button>
+                <button class="mode-btn" id="btnReinvest" onclick="setMode(true)">不花，继续买成股票滚雪球</button>
               </div>
             </div>
 
-            <!-- Dynamic Mini SVG Bar Chart of Annual Dividend Cashflow -->
             <div style="margin-top:14px; background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px;">
-              <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px;">逐年到手年度分红现金流推演图（万元/年，虚线为 1.51% 国债年利息）：</div>
+              <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:6px;">每年打到你账上的分红现金（万元/年，红虚线是存国债的利息）：</div>
               <svg id="simSvg" viewBox="0 0 440 120" width="100%"></svg>
             </div>
           </div>
 
           <div class="calc-result">
-            <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#93c5fd; font-weight:700; margin-bottom:6px;">
-              现金流推演结果（不计股价估值涨跌，仅算分红硬现金）
+            <div style="font-size:13px; color:#93c5fd; font-weight:800; margin-bottom:8px;">
+              你的收租账本（就算股价一分不涨，光拿分红的现金）：
             </div>
             <div class="calc-row">
-              <span>第 1 年到手分红（折合月均被动现金）</span>
+              <span>第 1 年能领分红（折合每月零花钱）</span>
               <strong id="resYr1">--</strong>
             </div>
             <div class="calc-row">
-              <span id="lblFinalYrTitle">第 15 年当年分红（成本股息率 YoC）</span>
+              <span id="lblFinalYrTitle">第 15 年当年能领分红</span>
               <strong id="resFinalYr" class="ok">--</strong>
             </div>
             <div class="calc-row">
-              <span>期间累计收到现金分红总额</span>
+              <span>这几年总共领到的现金分红</span>
               <strong id="resCumDiv" class="ok">--</strong>
             </div>
             <div class="calc-row">
-              <span>纯靠吃息收回初始本金比例</span>
+              <span>光靠分红把本金拿回来了多少？</span>
               <strong id="resPaybackPct">--</strong>
             </div>
             <div class="calc-row">
-              <span>纯靠分红完全回本所需年数</span>
+              <span>第几年光靠分红就能把本金全赚回来？（之后股票白送）</span>
               <strong id="resPaybackYrs">--</strong>
             </div>
             <div class="calc-row">
-              <span>对比同期 1.51% 十年期国债超额利息</span>
+              <span>比存 1.51% 的国债多拿了多少利息？</span>
               <strong id="resVsBond" class="ok">--</strong>
             </div>
           </div>
@@ -1329,143 +855,44 @@
       </div>
     </section>
 
-    <!-- 7. DECISION MATRIX & ROADMAP TABS -->
-    <section id="matrix">
-      <div class="section-head">
-        <div>
-          <span class="section-tag">Part 05 · Decision Matrix &amp; Playbook</span>
-          <h2 class="section-title">四路径决策对比矩阵与实战执行手册</h2>
-        </div>
-      </div>
+    <!-- 6. 普通人保命三条铁律 -->
+    <section id="rules">
+      <span class="section-tag">最后嘱咐 · 3 条保命铁律</span>
+      <h2 class="section-title">买进之后怎么管？记住这 3 句话就够了</h2>
 
-      <div class="card" style="margin-bottom: 18px;">
-        <div class="card-title"><span>A 股吃息策略四条路径 5★ 综合评分矩阵</span></div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>配置路径方案</th>
-                <th>分红永续性</th>
-                <th>当期票息率</th>
-                <th>抗回撤低波</th>
-                <th>抗周期/免调仓陷阱</th>
-                <th>综合裁决</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-warn">
-                <td><strong>路径 A：按当期静态股息率盲买 Top 榜（&gt;7%）</strong></td>
-                <td>★☆☆☆☆</td>
-                <td>★★★★★</td>
-                <td>★☆☆☆☆</td>
-                <td>★☆☆☆☆</td>
-                <td><span class="verdict-badge badge-red" style="margin:0;">一票否决（52%腰斩率）</span></td>
-              </tr>
-              <tr>
-                <td><strong>路径 B：红利低波 ETF 指数化一键替代</strong></td>
-                <td>★★★★☆</td>
-                <td>★★★★☆</td>
-                <td>★★★★☆</td>
-                <td>★★★☆☆（高位易调入周期股）</td>
-                <td><span class="verdict-badge badge-blue" style="margin:0;">★★★★☆ 省心次优解</span></td>
-              </tr>
-              <tr>
-                <td><strong>路径 C：现价一次性满仓纯 A 股四大行 + 长电</strong></td>
-                <td>★★★★★</td>
-                <td>★★★☆☆ (3.3–3.6%)</td>
-                <td>★★★★★</td>
-                <td>★★★★★</td>
-                <td><span class="verdict-badge badge-amber" style="margin:0;">★★★☆☆ 资产极优但需等买点</span></td>
-              </tr>
-              <tr class="row-best">
-                <td><strong>路径 D（首选）：60% 永续垄断底仓 + 40% 高 ROE 现金牛增强，按股息率阈值分批建仓（有港股通优选同股 H 股）</strong></td>
-                <td>★★★★★</td>
-                <td>★★★★☆ (4.1–4.8%)</td>
-                <td>★★★★☆</td>
-                <td>★★★★★</td>
-                <td><span class="verdict-badge badge-green" style="margin:0;">★★★★★ 首选执行方案</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TABS: Threshold Timeline / 7-Point Checklist / Exit Redlines -->
       <div class="card">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab('tab1', this)">① 分批建仓股息率触发阈值</button>
-          <button class="tab-btn" onclick="switchTab('tab2', this)">② 买入前 7 步防伪核查单</button>
-          <button class="tab-btn" onclick="switchTab('tab3', this)">③ 持仓期 3 条卖出红线（何时必须撤）</button>
-        </div>
-
-        <div id="tab1" class="tab-panel active">
-          <div class="timeline">
-            <div class="tl-item">
-              <span class="tl-dot green"></span>
-              <div class="tl-date">当下即可分批打底仓（当前常态股息率已 ≥ 4.2%–4.7%）</div>
-              <div class="tl-title">中国移动（4.54%）、招商银行（4.71%）、美的集团（4.61%）、江苏/南京银行（4.1%–4.2%）</div>
-              <div class="tl-body">这批标的当前常态股息率较 1.51% 国债已有 +260~320bp 厚安全垫，且 ROE 在 10%–22%、分红率 30%–65%，可直接建立首笔底仓。</div>
-            </div>
-            <div class="tl-item">
-              <span class="tl-dot amber"></span>
-              <div class="tl-date">等待回调击球区（挂股息率阈值接货，不追高）</div>
-              <div class="tl-title">长江电力（目标常态股息率 ≥ 3.6%–3.8%）、国有五大行 A 股（目标 ≥ 3.9%–4.2%）</div>
-              <div class="tl-body">目前交行(3.77%)、邮储(3.91%)已接近击球下沿；工/农/建/中/长电 A 股在 3.3%–3.55% 区间属于“持有不卖、新增等大盘风格切换回调 8%–12% 再加仓”。若开通港股通，同股同权大行 H 股当前税后股息率已在击球区内。</div>
-            </div>
-            <div class="tl-item">
-              <span class="tl-dot blue"></span>
-              <div class="tl-date">每年 4 月年报季 &amp; 8 月中报季固定复检</div>
-              <div class="tl-title">收息再平衡：用高估标的股息补仓低估底仓</div>
-              <div class="tl-body">每年到账现金分红不机械复投原股，而是横向对比池内谁的“常态股息率 - 10Y国债利差”最大，投入性价比最高的一只，自然实现低买高不追。</div>
-            </div>
+        <div class="rule-box">
+          <div class="rule-num">1</div>
+          <div>
+            <strong>看到“分红率超过 8%”的股票，先问一句：它今年利润是不是快垮了？</strong><br/>
+            正常好生意在今天 1.5% 的利率环境下，分红率在 <strong>3.5%～5.5%</strong> 是最健康的。凡是软件上跳出来 9%、12% 分红率的，十有八九是周期见顶或者一次性卖资产，新手直接绕道，不赚最后一个铜板。
           </div>
         </div>
-
-        <div id="tab2" class="tab-panel">
-          <ul class="checklist">
-            <li><span class="chk-num">1</span><div><strong>连续派息硬门槛：</strong>过去 10 个完整财年（回 A 央企含港股历史）必须 100% 每年派现，任一年份断供直接淘汰。</div></li>
-            <li><span class="chk-num">2</span><div><strong>10 年分红最大回撤 &lt; 20%：</strong>拉出复权后每股分红（DPS）序列，若景气低谷期砍分红超 30%，归入周期波段股，踢出养老吃息底仓。</div></li>
-            <li><span class="chk-num">3</span><div><strong>ROE × 分红率 ÷ PB 联合校验：</strong>非金融 ROE 须 ≥ 10%（公用/大行 ≥ 9%），分红率须在 30%–75% 健康区间；对分红率 &gt;85% 的高息股默认按“透支不可持续”做有罪推定。</div></li>
-            <li><span class="chk-num">4</span><div><strong>自由现金流真覆盖 &amp; 不圈钱：</strong>近 5 年经营现金流扣资本开支（FCF）须覆盖分红总额；若上市以来定增/配股/转债圈钱总额接近或大于累计分红，一票否决。</div></li>
-            <li><span class="chk-num">5</span><div><strong>剥离“首次中报叠加”虚高 TTM：</strong>核查最近 12 个月是否同时计入了“上年年报全额分红 + 今年首次新增中报分红”（如 2026 年宁沪高速），只认单一完整财年常态股息率。</div></li>
-            <li><span class="chk-num">6</span><div><strong>当期三季报/年报无业绩断崖：</strong>核实最新一季归母净利润与扣非净利，剔除利润同比暴跌 &gt;20% 导致被动高股息的价值陷阱（排除自然来水小幅波动）。</div></li>
-            <li><span class="chk-num">7</span><div><strong>20 年终局灵魂拷问：</strong>“20 年后 AI、新能源或人口结构变化，会让这家公司的产品或牌照消失吗？”——大坝、国家银行信用、电信骨干网不会，绝大多数普通制造业会。</div></li>
-          </ul>
-        </div>
-
-        <div id="tab3" class="tab-panel">
-          <div class="callout warn" style="margin-top:0;">
-            <strong>吃息底仓不设机械股价止损线（越跌股息率越高），但触碰以下 3 条基本面与估值红线必须果断换仓：</strong>
+        <div class="rule-box">
+          <div class="rule-num">2</div>
+          <div>
+            <strong>正常股价下跌不要割肉（越跌分红率越高），只有“生意被时代淘汰”才要卖。</strong><br/>
+            只要大坝还在发电、大家还在用移动手机卡、国家银行还在正常赚钱，大盘跌 15% 反而是用分红捡便宜筹码的好时候。只有当这个行业像当年的燃油车、纸媒、百货商场一样被新技术彻底替代、公司开始大砍分红时，才果断换掉。
           </div>
-          <ul class="checklist" style="margin-top:10px;">
-            <li><span class="chk-num" style="background:var(--red);">!</span><div><strong>红线一：商业模式出现不可逆技术替代或分流（如 2018 年后的上汽集团、运量结构分流的大秦铁路）</strong>——一旦护城河逻辑破损，哪怕当年股息率还有 5%，也必须在分红崩塌前清仓。</div></li>
-            <li><span class="chk-num" style="background:var(--red);">!</span><div><strong>红线二：非极端不可抗力年份，公司主动下调分红比例或每股分红跌幅 &gt; 25%</strong>——代表自由现金流或资本开支出现恶化，吃息逻辑证伪。</div></li>
-            <li><span class="chk-num" style="background:var(--amber);">!</span><div><strong>红线三：狂热牛市泡沫把常态股息率推低至 ≤ 当期 10 年期国债收益率（或一次涨透未来 8–10 年股息总和）</strong>——例如某底仓股一年暴涨 80% 导致股息率跌破 1.8%，此时卖股锁定 10 年分红现金，换回国债或低估底仓。</div></li>
-          </ul>
+        </div>
+        <div class="rule-box">
+          <div class="rule-num" style="background:var(--green);">3</div>
+          <div>
+            <strong>如果哪天遇上大牛市疯涨，一年把未来 10 年的分红全涨出来了，舍得卖！</strong><br/>
+            吃分红的人最爽的时刻，就是平时安稳收 4%–5% 房租；万一哪天遇上牛市疯抢，股票一年翻倍、分红率跌到比国债（1.5%）还低，相当于别人一次性把未来 10 年房租全塞给你买你的铺子——这时候卖掉存起来，等熊市跌回 4.5% 分红率再买回来。
+          </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <div><strong>数据来源与统计口径说明</strong></div>
-      <div class="source-list">
-        1. 数据接口：AkShare 全量历史分红配送（2011Q1–2026Q3 共 51 个报告期）、东方财富三表财务数据（2015–2026Q3）、新浪财经日线前/后复权及实时行情（截至 2026-12-18 收盘）、中美国债收益率曲线（2026-12-18 十年期国债 1.5054%）。<br/>
-        2. 复权与分红合并口径：同一财年内的中报、三季报与年报现金分红已合并计入该完整财年，并按历次送转股比例还原为基期持有股数口径，消除高送转或拆细派息造成的“假降息”失真。<br/>
-        3. 研究说明：基于公开市场历史数据的量化实证研究，仅供策略推演参考，不构成任何投资建议。
-      </div>
+      <div><strong>数据核实说明</strong>：全部历史账本均基于 2011–2026 年 5,675 家 A 股真实历史分红与截至 <strong>2026 年 12 月 18 日收盘价</strong> 实盘计算（已合并一年多次分红与送转股）。研究内容仅供个人长期策略参考。</div>
     </footer>
 
   </main>
 
   <script>
     let reinvestMode = false;
-
-    function switchTab(id, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
 
     function setMode(isReinvest) {
       reinvestMode = isReinvest;
@@ -1495,89 +922,63 @@
       document.getElementById('lblYld').textContent = (yld * 100).toFixed(1) + '%';
       document.getElementById('lblGrw').textContent = (grw >= 0 ? '+' : '') + (grw * 100).toFixed(1) + '% / 年';
       document.getElementById('lblYrs').textContent = yrs + ' 年';
-      document.getElementById('lblFinalYrTitle').textContent = '第 ' + yrs + ' 年当年分红（成本股息率 YoC）';
+      document.getElementById('lblFinalYrTitle').textContent = '第 ' + yrs + ' 年当年能领分红';
 
-      let shares = 1.0; // normalized share unit where initial price = cap, initial DPS = cap * yld
+      let shares = 1.0;
       let baseDps = cap * yld;
       let cumDiv = 0;
-      let paybackYear = null;
       let annualDivs = [];
 
-      for (let t = 1; t <= 40; t++) {
+      for (let t = 1; t <= yrs; t++) {
         const dps_t = baseDps * Math.pow(1 + grw, t - 1);
-        // Assume share price grows in line with DPS (constant dividend yield = yld) for reinvestment simulation
         const sharePrice_t = Math.max(cap * Math.pow(1 + grw, t - 1), cap * 0.15);
         const cash_t = shares * dps_t;
-        if (t <= yrs) {
-          cumDiv += cash_t;
-          annualDivs.push(cash_t);
-          if (reinvestMode) {
-            shares += cash_t / sharePrice_t;
-          }
-        } else {
-          // continue checking payback year up to 40y
-          let tempCum = cumDiv;
-          if (paybackYear === null) {
-            // approximate beyond yrs
-          }
+        cumDiv += cash_t;
+        annualDivs.push(cash_t);
+        if (reinvestMode) {
+          shares += cash_t / sharePrice_t;
         }
       }
 
-      // Exact payback year scan up to 50 years
-      let scanShares = 1.0;
-      let scanCum = 0;
+      let paybackYear = null;
+      let scanShares = 1.0, scanCum = 0;
       for (let t = 1; t <= 50; t++) {
         const d_t = baseDps * Math.pow(1 + grw, t - 1);
         const p_t = Math.max(cap * Math.pow(1 + grw, t - 1), cap * 0.15);
         const c_t = scanShares * d_t;
         scanCum += c_t;
         if (reinvestMode) scanShares += c_t / p_t;
-        if (paybackYear === null && scanCum >= cap) {
-          paybackYear = t;
-        }
+        if (paybackYear === null && scanCum >= cap) paybackYear = t;
       }
 
       const yr1Div = annualDivs[0];
       const finalDiv = annualDivs[annualDivs.length - 1];
-      const finalYoC = (finalDiv / cap) * 100;
       const paybackPct = (cumDiv / cap) * 100;
       const bondCum = reinvestMode ? (cap * (Math.pow(1 + bondRate, yrs) - 1)) : (cap * bondRate * yrs);
       const excess = cumDiv - bondCum;
 
-      document.getElementById('resYr1').textContent = yr1Div.toFixed(1) + ' 万（月均 ' + (yr1Div / 12).toFixed(2) + ' 万）';
+      document.getElementById('resYr1').textContent = yr1Div.toFixed(1) + ' 万（每月 ' + (yr1Div / 12 * 10000).toFixed(0) + ' 元）';
       const elFinal = document.getElementById('resFinalYr');
-      elFinal.textContent = finalDiv.toFixed(1) + ' 万（YoC ' + finalYoC.toFixed(1) + '%）';
+      elFinal.textContent = finalDiv.toFixed(1) + ' 万（每月 ' + (finalDiv / 12 * 10000).toFixed(0) + ' 元）';
       elFinal.className = grw < 0 ? 'warn' : 'ok';
 
       const elCum = document.getElementById('resCumDiv');
       elCum.textContent = cumDiv.toFixed(1) + ' 万元';
-      elCum.className = paybackPct >= 60 ? 'ok' : (grw < 0 ? 'warn' : '');
+      elCum.className = paybackPct >= 50 ? 'ok' : (grw < 0 ? 'warn' : '');
 
       document.getElementById('resPaybackPct').textContent = paybackPct.toFixed(1) + '%';
-      document.getElementById('resPaybackYrs').textContent = paybackYear ? ('第 ' + paybackYear + ' 年完全回本') : '超过 50 年（陷阱无法回本）';
-      document.getElementById('resPaybackYrs').className = (paybackYear && paybackYear <= 18) ? 'ok' : (paybackYear ? '' : 'warn');
+      const elPy = document.getElementById('resPaybackYrs');
+      elPy.textContent = paybackYear ? ('第 ' + paybackYear + ' 年本金全回（之后白拿）') : '50 年都回不了本（千万别买）';
+      elPy.className = (paybackYear && paybackYear <= 18) ? 'ok' : (paybackYear ? '' : 'warn');
 
       const elBond = document.getElementById('resVsBond');
-      elBond.textContent = (excess >= 0 ? '+' : '') + excess.toFixed(1) + ' 万元';
+      elBond.textContent = (excess >= 0 ? '多拿 +' : '少拿 ') + excess.toFixed(1) + ' 万元';
       elBond.className = excess >= 0 ? 'ok' : 'warn';
 
-      // Update Gantt stacked bar
-      const totPool = cap + cumDiv;
-      const pPct = Math.max(18, Math.min(82, (cap / totPool) * 100));
-      const dPct = 100 - pPct;
-      document.getElementById('barPrincipal').style.width = pPct.toFixed(1) + '%';
-      document.getElementById('barPrincipal').textContent = '初始本金 ' + cap.toFixed(0) + '万';
-      const barDiv = document.getElementById('barDivCash');
-      barDiv.style.width = dPct.toFixed(1) + '%';
-      barDiv.style.background = grw < 0 ? '#dc2626' : '#059669';
-      barDiv.textContent = (reinvestMode ? '复投累计分红 ' : '累计到手分红 ') + cumDiv.toFixed(0) + '万';
-
-      // Render dynamic mini SVG bar chart
       const svg = document.getElementById('simSvg');
-      const maxVal = Math.max(...annualDivs, cap * bondRate * 1.5, 1);
+      const maxVal = Math.max(...annualDivs, cap * bondRate * 1.5, 0.5);
       const w = 440, h = 120, padL = 34, padR = 10, padT = 16, padB = 20;
-      const plotW = w - padL - padR;
-      const plotH = h - padT - padB;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
       const barW = Math.max(6, (plotW / yrs) * 0.66);
       const stepX = plotW / yrs;
       const bondY = padT + plotH - ((cap * bondRate) / maxVal) * plotH;
@@ -1585,7 +986,7 @@
       let s = '';
       s += `<line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.2"/>`;
       s += `<line x1="${padL}" y1="${bondY.toFixed(1)}" x2="${w - padR}" y2="${bondY.toFixed(1)}" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1.2"/>`;
-      s += `<text x="${w - padR - 2}" y="${Math.max(11, bondY - 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#dc2626">1.51%国债年息(${(cap*bondRate).toFixed(1)}万)</text>`;
+      s += `<text x="${w - padR - 2}" y="${Math.max(11, bondY - 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#dc2626">存国债每年${(cap*bondRate).toFixed(2)}万</text>`;
 
       annualDivs.forEach((v, idx) => {
         const bh = Math.max(2, (v / maxVal) * plotH);
@@ -1594,7 +995,7 @@
         const fill = grw < 0 ? '#ef4444' : '#2563eb';
         s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" opacity="0.88"/>`;
         if (idx === 0 || idx === yrs - 1 || idx === Math.floor(yrs / 2)) {
-          s += `<text x="${(bx + barW/2).toFixed(1)}" y="${Math.max(10, by - 3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f2942">${v.toFixed(1)}</text>`;
+          s += `<text x="${(bx + barW/2).toFixed(1)}" y="${Math.max(10, by - 3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f2942">${v.toFixed(1)}万</text>`;
           s += `<text x="${(bx + barW/2).toFixed(1)}" y="${h - 5}" text-anchor="middle" font-size="9.5" fill="#64748b">第${idx+1}年</text>`;
         }
       });
